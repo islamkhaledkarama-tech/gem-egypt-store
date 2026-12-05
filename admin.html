@@ -152,7 +152,7 @@
   </div>
 
   <script>
-    const cfg = window.KARAMA_CONFIG || {};
+    const cfg = window.GEMEGYPT_CONFIG || {};
     const isConfigured = cfg.SUPABASE_URL && !cfg.SUPABASE_URL.includes("YOUR-PROJECT-ID");
     let db = null;
     let rawRows = [];
@@ -397,7 +397,7 @@
       const ws = XLSX.utils.json_to_sheet(sample);
       const wb = XLSX.utils.book_new();
       XLSX.utils.book_append_sheet(wb, ws, "Products");
-      XLSX.writeFile(wb, "karama-beauty-template.xlsx");
+      XLSX.writeFile(wb, "gemegypt-beauty-template.xlsx");
     }
   </script>
 </body>

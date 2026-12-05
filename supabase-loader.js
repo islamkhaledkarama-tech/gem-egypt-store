@@ -1,9 +1,9 @@
-// Karama storefront: load products from Supabase (v5 — 2026-11-28)
+// GemEgypt storefront: load products from Supabase (v5 — 2026-11-28)
 // Adds: multi-image gallery in product modal, customer reviews (stars),
 // homepage sections, advanced filters, favorites, coupons.
 // Keeps the built-in catalog as fallback if the fetch fails.
 (function () {
-  var cfg = window.KARAMA_CONFIG || {};
+  var cfg = window.GEMEGYPT_CONFIG || {};
   if (!cfg.SUPABASE_URL || !cfg.SUPABASE_ANON_KEY) return;
 
   var COLORS = [
@@ -61,7 +61,7 @@
   }
 
   // ---------- Favorites ----------
-  var FAV_KEY = "karama_favs_v1";
+  var FAV_KEY = "gemegypt_favs_v1";
   function getFavs() { try { return JSON.parse(localStorage.getItem(FAV_KEY) || "[]"); } catch (e) { return []; } }
   function isFav(id) { return getFavs().indexOf(id) > -1; }
   window.toggleFav = function (id, btn) {
@@ -70,7 +70,7 @@
     if (i > -1) { favs.splice(i, 1); } else { favs.push(id); }
     try { localStorage.setItem(FAV_KEY, JSON.stringify(favs)); } catch (e) {}
     if (btn) btn.textContent = i > -1 ? "♡" : "♥";
-    if (window.KARAMA_FILTERS && window.KARAMA_FILTERS.favsOnly) window.renderProducts();
+    if (window.GEMEGYPT_FILTERS && window.GEMEGYPT_FILTERS.favsOnly) window.renderProducts();
   };
 
   // Product card: same markup as the original, with a real photo when available,
@@ -92,9 +92,9 @@
       + '</div>'
       + '<div class="p-4 flex-1 flex flex-col">'
       + '<span class="text-[11px] font-bold text-brand-gold mb-1">' + p.category + '</span>'
-      + '<h4 onclick="openProductModal(\'' + p.id + '\')" class="karama-card-title cursor-pointer font-extrabold text-sm sm:text-base leading-snug mb-1.5 hover:text-brand-gold transition">' + p.name + '</h4>'
+      + '<h4 onclick="openProductModal(\'' + p.id + '\')" class="gemegypt-card-title cursor-pointer font-extrabold text-sm sm:text-base leading-snug mb-1.5 hover:text-brand-gold transition">' + p.name + '</h4>'
       + ratingLine
-      + '<p class="karama-card-desc text-xs text-brand-muted leading-relaxed mb-3 flex-1">' + p.shortDesc + '</p>'
+      + '<p class="gemegypt-card-desc text-xs text-brand-muted leading-relaxed mb-3 flex-1">' + p.shortDesc + '</p>'
       + '<div class="flex items-center justify-between gap-2 pt-3 border-t border-stone-100">'
       + '<div><span class="font-extrabold text-base text-brand-ink">' + formatEGP(p.newPrice) + '</span>'
       + (p.oldPrice > p.newPrice ? '<span class="block text-[11px] text-stone-400 line-through">' + formatEGP(p.oldPrice) + '</span>' : '')
@@ -288,13 +288,13 @@
       return '<div style="min-width:240px;max-width:240px;flex:none;">' + window.productCardHTML(p) + '</div>';
     }).join("");
     return '<section class="max-w-6xl mx-auto px-4 pt-8">'
-      + '<h3 class="karama-section-title text-2xl font-extrabold mb-4" style="color:#4a112f;">' + title + '</h3>'
-      + '<div class="karama-hscroll flex gap-4 overflow-x-auto no-scrollbar pb-2">' + cards + '</div></section>';
+      + '<h3 class="gemegypt-section-title text-2xl font-extrabold mb-4" style="color:#4a112f;">' + title + '</h3>'
+      + '<div class="gemegypt-hscroll flex gap-4 overflow-x-auto no-scrollbar pb-2">' + cards + '</div></section>';
   }
 
   function renderHomeSections() {
     try {
-      if (document.getElementById("karama-home-sections")) return;
+      if (document.getElementById("gemegypt-home-sections")) return;
       var catalog = document.getElementById("catalog");
       if (!catalog || !PRODUCTS.length) return;
       var real = PRODUCTS.filter(function (p) { return p.id !== "sample-10ml" && p.newPrice > 0; });
@@ -307,18 +307,18 @@
         return String(b.updatedAt || "").localeCompare(String(a.updatedAt || ""));
       }).slice(0, 10);
       var wrap = document.createElement("div");
-      wrap.id = "karama-home-sections";
+      wrap.id = "gemegypt-home-sections";
       wrap.innerHTML = sectionRow("🔥 الأكثر مبيعاً", best) + sectionRow("✨ وصل حديثاً", fresh);
       catalog.parentNode.insertBefore(wrap, catalog);
     } catch (e) { /* sections never break the page */ }
   }
 
   // ---------- Advanced filters ----------
-  window.KARAMA_FILTERS = { min: 0, max: 0, sort: "default", offersOnly: false, favsOnly: false, brand: "" };
+  window.GEMEGYPT_FILTERS = { min: 0, max: 0, sort: "default", offersOnly: false, favsOnly: false, brand: "" };
   window.renderProducts = function () {
     var qEl = document.getElementById("search-input");
     var q = qEl ? qEl.value.trim().toLowerCase() : "";
-    var f = window.KARAMA_FILTERS;
+    var f = window.GEMEGYPT_FILTERS;
     var favs = getFavs();
     var filtered = PRODUCTS.filter(function (p) {
       var matchCat = (typeof activeCategory === "undefined") || activeCategory === "الكل" || p.category === activeCategory;
@@ -347,11 +347,11 @@
 
   function renderFilterBar() {
     try {
-      if (document.getElementById("karama-filters")) return;
+      if (document.getElementById("gemegypt-filters")) return;
       var tabs = document.getElementById("category-tabs");
       if (!tabs) return;
       var bar = document.createElement("div");
-      bar.id = "karama-filters";
+      bar.id = "gemegypt-filters";
       bar.className = "flex flex-wrap items-center gap-2 mb-5 text-xs font-bold";
       bar.innerHTML =
         '<input id="flt-min" type="number" min="0" placeholder="السعر من" class="border border-stone-300 rounded-xl px-3 py-2 w-24 bg-white">'
@@ -369,12 +369,12 @@
         + '<label class="flex items-center gap-1.5 bg-white border border-stone-300 rounded-xl px-3 py-2 cursor-pointer"><input id="flt-favs" type="checkbox"> ♥ المفضلة</label>';
       tabs.parentNode.insertBefore(bar, tabs.nextSibling);
       function apply() {
-        window.KARAMA_FILTERS.min = Number(document.getElementById("flt-min").value) || 0;
-        window.KARAMA_FILTERS.max = Number(document.getElementById("flt-max").value) || 0;
-        window.KARAMA_FILTERS.sort = document.getElementById("flt-sort").value;
-        window.KARAMA_FILTERS.offersOnly = document.getElementById("flt-offers").checked;
-        window.KARAMA_FILTERS.favsOnly = document.getElementById("flt-favs").checked;
-        window.KARAMA_FILTERS.brand = document.getElementById("flt-brand").value;
+        window.GEMEGYPT_FILTERS.min = Number(document.getElementById("flt-min").value) || 0;
+        window.GEMEGYPT_FILTERS.max = Number(document.getElementById("flt-max").value) || 0;
+        window.GEMEGYPT_FILTERS.sort = document.getElementById("flt-sort").value;
+        window.GEMEGYPT_FILTERS.offersOnly = document.getElementById("flt-offers").checked;
+        window.GEMEGYPT_FILTERS.favsOnly = document.getElementById("flt-favs").checked;
+        window.GEMEGYPT_FILTERS.brand = document.getElementById("flt-brand").value;
         window.renderProducts();
       }
       ["flt-min", "flt-max", "flt-sort", "flt-offers", "flt-favs", "flt-brand"].forEach(function (id) {
@@ -430,12 +430,12 @@
         var discount2 = 0;
         try { if (typeof appliedCoupon !== "undefined" && appliedCoupon && typeof COUPONS !== "undefined" && COUPONS[appliedCoupon]) discount2 += Math.round(subtotal2 * COUPONS[appliedCoupon]); } catch (err2) {}
         var shipping2 = subtotal2 >= threshold2 ? 0 : Number(govParts2[1]);
-        var gift2 = (typeof window.karamaGiftFee === "function" ? window.karamaGiftFee() : 0);
+        var gift2 = (typeof window.gemegyptGiftFee === "function" ? window.gemegyptGiftFee() : 0);
         if (gift2) { items2.push({ sku: "gift-wrap", name: "تغليف هدايا 🎁", qty: 1, price: gift2, line_total: gift2 }); subtotal2 += gift2; }
         if (subtotal2 >= 1500) items2.push({ sku: "free-gift", name: "🎁 هدية مجانية: Redrings Cotton Buds 100pcs", qty: 1, price: 0, line_total: 0 });
         var total2 = subtotal2 - discount2 + shipping2;
         var order2 = {
-          user_id: (typeof window.karamaUserId === "function" ? window.karamaUserId() : null),
+          user_id: (typeof window.gemegyptUserId === "function" ? window.gemegyptUserId() : null),
           customer_name: document.getElementById("cust-name").value.trim(),
           customer_phone: document.getElementById("cust-phone").value.trim(),
           governorate: govParts2[0],
@@ -484,11 +484,11 @@
           var discount = payment === "cod" ? Math.round(subtotal * rate) : 0;
           try { if (typeof appliedCoupon !== "undefined" && appliedCoupon && typeof COUPONS !== "undefined" && COUPONS[appliedCoupon]) discount += Math.round(subtotal * COUPONS[appliedCoupon]); } catch (e) {}
           var shipping = subtotal >= threshold ? 0 : Number(govParts[1]);
-          var giftFee = (typeof window.karamaGiftFee === "function" ? window.karamaGiftFee() : 0);
+          var giftFee = (typeof window.gemegyptGiftFee === "function" ? window.gemegyptGiftFee() : 0);
           if (giftFee) { items.push({ sku: "gift-wrap", name: "تغليف هدايا 🎁", qty: 1, price: giftFee, line_total: giftFee }); subtotal += giftFee; }
           if (subtotal >= 1500) items.push({ sku: "free-gift", name: "🎁 هدية مجانية: Redrings Cotton Buds 100pcs", qty: 1, price: 0, line_total: 0 });
           var order = {
-            user_id: (typeof window.karamaUserId === "function" ? window.karamaUserId() : null),
+            user_id: (typeof window.gemegyptUserId === "function" ? window.gemegyptUserId() : null),
             customer_name: document.getElementById("cust-name").value.trim(),
             customer_phone: document.getElementById("cust-phone").value.trim(),
             governorate: govParts[0],
@@ -550,14 +550,14 @@
   }).catch(function (e) { console.warn("Supabase products load failed, keeping built-in catalog.", e); });
 
   // ---------- Customer accounts + loyalty ----------
-  var SESSION_KEY = "karama_session_v1";
+  var SESSION_KEY = "gemegypt_session_v1";
   function getSession() { try { return JSON.parse(localStorage.getItem(SESSION_KEY) || "null"); } catch (e) { return null; } }
   function setSession(sess) { try { sess ? localStorage.setItem(SESSION_KEY, JSON.stringify(sess)) : localStorage.removeItem(SESSION_KEY); } catch (e) {} }
   function authHeaders() {
     var sess = getSession();
     return sess ? { apikey: cfg.SUPABASE_ANON_KEY, Authorization: "Bearer " + sess.access_token } : HEADERS;
   }
-  window.karamaUserId = function () { var sess = getSession(); return sess && sess.user ? sess.user.id : null; };
+  window.gemegyptUserId = function () { var sess = getSession(); return sess && sess.user ? sess.user.id : null; };
 
   function authFetch(path, body) {
     return fetch(cfg.SUPABASE_URL + path, {
@@ -740,22 +740,22 @@
 
 })();
 
-// Karama storefront v7 (2026-11-28): complete-your-routine upsells, recently
+// GemEgypt storefront v7 (2026-11-28): complete-your-routine upsells, recently
 // viewed, you-may-also-like, product Q&A, cart reminder, product deep links,
 // gift-wrap fee in saved orders. Runs after v6; never breaks the page.
 (function () {
-  var cfg = window.KARAMA_CONFIG || {};
+  var cfg = window.GEMEGYPT_CONFIG || {};
   if (!cfg.SUPABASE_URL || !cfg.SUPABASE_ANON_KEY) return;
   var HEADERS = { apikey: cfg.SUPABASE_ANON_KEY, Authorization: "Bearer " + cfg.SUPABASE_ANON_KEY };
   var GIFT_FEE = 25;
-  var RECENT_KEY = "karama_recent_v1";
-  var CART_TS_KEY = "karama_cart_ts_v1";
+  var RECENT_KEY = "gemegypt_recent_v1";
+  var CART_TS_KEY = "gemegypt_cart_ts_v1";
 
   function giftChecked() {
     var g = document.getElementById("gift-wrap");
     return !!(g && g.checked);
   }
-  window.karamaGiftFee = function () { return giftChecked() ? GIFT_FEE : 0; };
+  window.gemegyptGiftFee = function () { return giftChecked() ? GIFT_FEE : 0; };
 
   function productsReady() {
     try { return typeof PRODUCTS !== "undefined" && PRODUCTS.length > 20; } catch (e) { return false; }
@@ -771,10 +771,10 @@
       if (!productsReady() || typeof cart === "undefined") return;
       var upsell = document.getElementById("cart-upsell");
       if (!upsell) return;
-      var box = document.getElementById("karama-routine-upsell");
+      var box = document.getElementById("gemegypt-routine-upsell");
       if (!box) {
         box = document.createElement("div");
-        box.id = "karama-routine-upsell";
+        box.id = "gemegypt-routine-upsell";
         box.style.cssText = "background:#faf7f2;border:1px solid rgba(184,137,74,.4);border-radius:12px;padding:12px;";
         upsell.parentNode.insertBefore(box, upsell.nextSibling);
       }
@@ -839,20 +839,20 @@
       if (!ids.length) return;
       var items = ids.map(byId).filter(Boolean).slice(0, 10);
       if (!items.length) return;
-      var wrap = document.getElementById("karama-recent-section");
+      var wrap = document.getElementById("gemegypt-recent-section");
       var cards = items.map(function (p) {
         return '<div style="min-width:240px;max-width:240px;flex:none;">' + window.productCardHTML(p) + '</div>';
       }).join("");
       var html = '<section class="max-w-6xl mx-auto px-4 pt-8">'
-        + '<h3 class="karama-section-title text-2xl font-extrabold mb-4" style="color:#4a112f;">👀 شاهدتها مؤخراً</h3>'
-        + '<div class="karama-hscroll flex gap-4 overflow-x-auto no-scrollbar pb-2">' + cards + '</div></section>';
+        + '<h3 class="gemegypt-section-title text-2xl font-extrabold mb-4" style="color:#4a112f;">👀 شاهدتها مؤخراً</h3>'
+        + '<div class="gemegypt-hscroll flex gap-4 overflow-x-auto no-scrollbar pb-2">' + cards + '</div></section>';
       if (wrap) { wrap.innerHTML = html; return; }
       var catalog = document.getElementById("catalog");
       if (!catalog) return;
       wrap = document.createElement("div");
-      wrap.id = "karama-recent-section";
+      wrap.id = "gemegypt-recent-section";
       wrap.innerHTML = html;
-      var homeSections = document.getElementById("karama-home-sections");
+      var homeSections = document.getElementById("gemegypt-home-sections");
       if (homeSections && homeSections.parentNode) homeSections.parentNode.insertBefore(wrap, homeSections.nextSibling);
       else catalog.parentNode.insertBefore(wrap, catalog);
     } catch (e) { /* recent never breaks the page */ }
@@ -1022,9 +1022,9 @@
       if (typeof cart === "undefined" || !cart.length) return;
       var ts = Number(localStorage.getItem(CART_TS_KEY) || 0);
       if (!ts || Date.now() - ts < 30 * 60 * 1000) return;
-      if (document.getElementById("karama-cart-reminder")) return;
+      if (document.getElementById("gemegypt-cart-reminder")) return;
       var bar = document.createElement("div");
-      bar.id = "karama-cart-reminder";
+      bar.id = "gemegypt-cart-reminder";
       bar.style.cssText = "position:fixed;top:0;left:0;right:0;z-index:95;background:#4a112f;color:#fff;display:flex;align-items:center;justify-content:center;gap:12px;padding:10px 14px;font-size:13px;font-weight:800;flex-wrap:wrap;";
       var txt = document.createElement("span");
       txt.textContent = "🛍️ سلتك فيها منتجات مستنياك — أكمل طلبك قبل ما تخلص!";
@@ -1082,10 +1082,10 @@
   }, 500);
 })();
 
-/* ===== Karama v9 (2026-11-29): marquee bar, promo countdown, free-gift banner, newsletter popup ===== */
+/* ===== GemEgypt v9 (2026-11-29): marquee bar, promo countdown, free-gift banner, newsletter popup ===== */
 (function () {
   "use strict";
-  var cfg9 = window.KARAMA_CONFIG || {};
+  var cfg9 = window.GEMEGYPT_CONFIG || {};
   var GIFT_THRESHOLD = Number(cfg9.FREE_GIFT_THRESHOLD) || 1500;
   var GIFT_NAME = cfg9.FREE_GIFT_NAME || "Redrings Cotton Buds 100pcs";
   var PROMO_END = cfg9.PROMO_END || "2026-11-30T23:59:59+02:00";
@@ -1108,14 +1108,14 @@
   // ---------- 1) Scrolling marquee bar ----------
   function renderMarquee() {
     try {
-      if (document.getElementById("karama-marquee")) return;
+      if (document.getElementById("gemegypt-marquee")) return;
       var style = document.createElement("style");
       style.textContent =
-        "@keyframes karama-marquee-scroll{from{transform:translateX(0)}to{transform:translateX(50%)}}" +
-        "#karama-marquee{overflow:hidden;background:#4a112f;color:#f5c86b;font-size:12px;font-weight:800;padding:7px 0;white-space:nowrap;}" +
-        "#karama-marquee .km-track{display:inline-block;animation:karama-marquee-scroll 28s linear infinite;}" +
-        "#karama-marquee .km-item{margin:0 18px;}" +
-        "@media (prefers-reduced-motion: reduce){#karama-marquee .km-track{animation:none}}";
+        "@keyframes gemegypt-marquee-scroll{from{transform:translateX(0)}to{transform:translateX(50%)}}" +
+        "#gemegypt-marquee{overflow:hidden;background:#4a112f;color:#f5c86b;font-size:12px;font-weight:800;padding:7px 0;white-space:nowrap;}" +
+        "#gemegypt-marquee .km-track{display:inline-block;animation:gemegypt-marquee-scroll 28s linear infinite;}" +
+        "#gemegypt-marquee .km-item{margin:0 18px;}" +
+        "@media (prefers-reduced-motion: reduce){#gemegypt-marquee .km-track{animation:none}}";
       document.head.appendChild(style);
       var items = [
         "🚚 شحن مجاني للطلبات فوق 1000 ج.م",
@@ -1126,7 +1126,7 @@
       ];
       var html = items.map(function (t) { return '<span class="km-item">' + t + "</span>"; }).join("");
       var bar = document.createElement("div");
-      bar.id = "karama-marquee";
+      bar.id = "gemegypt-marquee";
       bar.innerHTML = '<div class="km-track">' + html + html + "</div>";
       document.body.insertBefore(bar, document.body.firstChild);
     } catch (e) { /* marquee never breaks the page */ }
@@ -1135,13 +1135,13 @@
   // ---------- 2) Promo countdown ----------
   function renderCountdown() {
     try {
-      if (document.getElementById("karama-countdown")) return;
+      if (document.getElementById("gemegypt-countdown")) return;
       var end = new Date(PROMO_END).getTime();
       if (isNaN(end) || end < Date.now()) return;
       var bar = document.createElement("div");
-      bar.id = "karama-countdown";
+      bar.id = "gemegypt-countdown";
       bar.style.cssText = "background:linear-gradient(90deg,#4a112f,#7a1e4d);color:#fff;text-align:center;font-weight:800;font-size:13px;padding:8px 10px;";
-      var marquee = document.getElementById("karama-marquee");
+      var marquee = document.getElementById("gemegypt-marquee");
       if (marquee && marquee.nextSibling) document.body.insertBefore(bar, marquee.nextSibling);
       else document.body.insertBefore(bar, document.body.firstChild);
       function tick() {
@@ -1165,10 +1165,10 @@
       if (!productsReady9() || typeof cart === "undefined") return;
       var upsell = document.getElementById("cart-upsell");
       if (!upsell) return;
-      var box = document.getElementById("karama-free-gift");
+      var box = document.getElementById("gemegypt-free-gift");
       if (!box) {
         box = document.createElement("div");
-        box.id = "karama-free-gift";
+        box.id = "gemegypt-free-gift";
         box.style.cssText = "border-radius:12px;padding:10px 12px;font-size:12px;font-weight:800;margin-bottom:8px;";
         upsell.parentNode.insertBefore(box, upsell);
       }
@@ -1196,27 +1196,27 @@
   // ---------- 4) Newsletter popup ----------
   function showNewsletter() {
     try {
-      if (document.getElementById("karama-newsletter")) return;
+      if (document.getElementById("gemegypt-newsletter")) return;
       var overlay = document.createElement("div");
-      overlay.id = "karama-newsletter";
+      overlay.id = "gemegypt-newsletter";
       overlay.style.cssText = "position:fixed;inset:0;background:rgba(28,25,23,.55);z-index:9998;display:flex;align-items:center;justify-content:center;padding:16px;";
       overlay.innerHTML =
         '<div style="background:#fff;border-radius:18px;max-width:380px;width:100%;padding:24px;text-align:center;box-shadow:0 20px 50px rgba(0,0,0,.3);">'
         + '<div style="font-size:34px;margin-bottom:6px;">💌</div>'
         + '<h3 style="font-weight:900;color:#4a112f;font-size:18px;margin-bottom:6px;">اشترك في نشرة جيم ايجيبت</h3>'
         + '<p style="color:#57534e;font-size:13px;margin-bottom:14px;">خد خصم 15% على أول طلب + أحدث العروض والمنتجات قبل أي حد.</p>'
-        + '<input id="karama-news-email" type="email" placeholder="بريدك الإلكتروني" style="width:100%;border:1px solid #d6d3d1;border-radius:12px;padding:11px 12px;font-size:14px;margin-bottom:10px;box-sizing:border-box;">'
-        + '<button id="karama-news-submit" style="width:100%;background:#4a112f;color:#f5c86b;border:none;border-radius:12px;padding:12px;font-weight:900;font-size:15px;cursor:pointer;">اشترك وخد الخصم</button>'
-        + '<button id="karama-news-close" style="background:none;border:none;color:#a8a29e;font-size:12px;margin-top:10px;cursor:pointer;">لأ شكراً</button>'
-        + '<p id="karama-news-msg" style="font-size:12px;margin-top:8px;min-height:16px;"></p>'
+        + '<input id="gemegypt-news-email" type="email" placeholder="بريدك الإلكتروني" style="width:100%;border:1px solid #d6d3d1;border-radius:12px;padding:11px 12px;font-size:14px;margin-bottom:10px;box-sizing:border-box;">'
+        + '<button id="gemegypt-news-submit" style="width:100%;background:#4a112f;color:#f5c86b;border:none;border-radius:12px;padding:12px;font-weight:900;font-size:15px;cursor:pointer;">اشترك وخد الخصم</button>'
+        + '<button id="gemegypt-news-close" style="background:none;border:none;color:#a8a29e;font-size:12px;margin-top:10px;cursor:pointer;">لأ شكراً</button>'
+        + '<p id="gemegypt-news-msg" style="font-size:12px;margin-top:8px;min-height:16px;"></p>'
         + "</div>";
       document.body.appendChild(overlay);
-      function close(v) { try { localStorage.setItem("karama_newsletter_v1", v); } catch (e) {} overlay.remove(); }
-      document.getElementById("karama-news-close").onclick = function () { close("dismissed"); };
+      function close(v) { try { localStorage.setItem("gemegypt_newsletter_v1", v); } catch (e) {} overlay.remove(); }
+      document.getElementById("gemegypt-news-close").onclick = function () { close("dismissed"); };
       overlay.addEventListener("click", function (e) { if (e.target === overlay) close("dismissed"); });
-      document.getElementById("karama-news-submit").onclick = function () {
-        var email = document.getElementById("karama-news-email").value.trim();
-        var msg = document.getElementById("karama-news-msg");
+      document.getElementById("gemegypt-news-submit").onclick = function () {
+        var email = document.getElementById("gemegypt-news-email").value.trim();
+        var msg = document.getElementById("gemegypt-news-msg");
         if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { msg.style.color = "#dc2626"; msg.textContent = "من فضلك اكتب بريد إلكتروني صحيح."; return; }
         msg.style.color = "#57534e"; msg.textContent = "جاري الاشتراك…";
         fetch(cfg9.SUPABASE_URL + "/rest/v1/newsletter", {
@@ -1227,14 +1227,14 @@
           if (!r.ok) throw new Error("insert failed");
           msg.style.color = "#059669";
           msg.innerHTML = "🎉 تم الاشتراك! كود الخصم بتاعك: <strong>WELCOME15</strong> (خصم 15%)";
-          try { localStorage.setItem("karama_newsletter_v1", "done"); } catch (e) {}
+          try { localStorage.setItem("gemegypt_newsletter_v1", "done"); } catch (e) {}
           setTimeout(function () { overlay.remove(); }, 3500);
         }).catch(function () { msg.style.color = "#dc2626"; msg.textContent = "حصلت مشكلة، حاول تاني بعد شوية."; });
       };
     } catch (e) { /* newsletter never breaks the page */ }
   }
   try {
-    if (!localStorage.getItem("karama_newsletter_v1")) setTimeout(showNewsletter, 10000);
+    if (!localStorage.getItem("gemegypt_newsletter_v1")) setTimeout(showNewsletter, 10000);
   } catch (e) {}
 
   renderMarquee();
@@ -1246,7 +1246,7 @@
     else if (tries9 > 40) clearInterval(iv9);
   }, 500);
 })();
-// ===== Karama v13 additions (2026-11-29): from user's template file =====
+// ===== GemEgypt v13 additions (2026-11-29): from user's template file =====
 // 1) Brands strip "تسوق حسب الماركة"  2) Categories mega menu  3) Toast on add-to-cart
 (function () {
   "use strict";
@@ -1261,32 +1261,32 @@
   // ---------- 1) Brands strip ----------
   function renderBrandsStrip() {
     try {
-      if (document.getElementById("karama-brands-strip")) return;
+      if (document.getElementById("gemegypt-brands-strip")) return;
       var bundles = document.getElementById("bundles");
       if (!bundles || !bundles.parentNode) return;
       var sec = document.createElement("section");
-      sec.id = "karama-brands-strip";
+      sec.id = "gemegypt-brands-strip";
       sec.className = "max-w-6xl mx-auto px-4 pt-8";
-      var chips = ['<button data-brand="" class="karama-brand-chip">الكل</button>']
-        .concat(BRANDS.map(function (b) { return '<button data-brand="' + b + '" class="karama-brand-chip">' + b + '</button>'; }))
+      var chips = ['<button data-brand="" class="gemegypt-brand-chip">الكل</button>']
+        .concat(BRANDS.map(function (b) { return '<button data-brand="' + b + '" class="gemegypt-brand-chip">' + b + '</button>'; }))
         .join("");
       sec.innerHTML =
         '<style>'
-        + '.karama-brand-chip{border:1px solid rgba(212,175,55,.55);background:#fff;color:' + PLUM + ';border-radius:999px;padding:8px 16px;font-size:13px;font-weight:700;cursor:pointer;transition:all .2s;white-space:nowrap}'
-        + '.karama-brand-chip:hover{border-color:' + GOLD + ';transform:translateY(-2px);box-shadow:0 6px 16px rgba(212,175,55,.25)}'
-        + '.karama-brand-chip.active{background:linear-gradient(135deg,#9e4770,#c86d94);color:#fff;border-color:#9e4770}'
+        + '.gemegypt-brand-chip{border:1px solid rgba(212,175,55,.55);background:#fff;color:' + PLUM + ';border-radius:999px;padding:8px 16px;font-size:13px;font-weight:700;cursor:pointer;transition:all .2s;white-space:nowrap}'
+        + '.gemegypt-brand-chip:hover{border-color:' + GOLD + ';transform:translateY(-2px);box-shadow:0 6px 16px rgba(212,175,55,.25)}'
+        + '.gemegypt-brand-chip.active{background:linear-gradient(135deg,#9e4770,#c86d94);color:#fff;border-color:#9e4770}'
         + '</style>'
-        + '<h3 class="karama-section-title font-extrabold mb-4">تسوق حسب الماركة</h3>'
+        + '<h3 class="gemegypt-section-title font-extrabold mb-4">تسوق حسب الماركة</h3>'
         + '<div class="flex gap-2 overflow-x-auto no-scrollbar pb-2">' + chips + '</div>';
       bundles.parentNode.insertBefore(sec, bundles);
-      sec.querySelectorAll(".karama-brand-chip").forEach(function (btn) {
+      sec.querySelectorAll(".gemegypt-brand-chip").forEach(function (btn) {
         btn.addEventListener("click", function () {
           var sel = document.getElementById("flt-brand");
           if (sel) {
             sel.value = btn.getAttribute("data-brand") || "";
             sel.dispatchEvent(new Event("change", { bubbles: true }));
           }
-          sec.querySelectorAll(".karama-brand-chip").forEach(function (b) { b.classList.remove("active"); });
+          sec.querySelectorAll(".gemegypt-brand-chip").forEach(function (b) { b.classList.remove("active"); });
           btn.classList.add("active");
           scrollToCatalog();
         });
@@ -1297,7 +1297,7 @@
   // ---------- 2) Categories mega menu ----------
   function renderMegaMenu() {
     try {
-      if (document.getElementById("karama-mega-btn")) return;
+      if (document.getElementById("gemegypt-mega-btn")) return;
       var header = document.querySelector("header");
       if (!header) return;
       var actions = header.querySelector(".flex.items-center.gap-2");
@@ -1305,22 +1305,22 @@
       var wrap = document.createElement("div");
       wrap.style.cssText = "position:relative";
       wrap.innerHTML =
-        '<button id="karama-mega-btn" style="background:linear-gradient(135deg,#9e4770,#c86d94);color:#fff;font-weight:800;font-size:13px;padding:8px 14px;border-radius:999px;border:none;cursor:pointer">الأقسام ▾</button>'
-        + '<div id="karama-mega-panel" style="display:none;position:absolute;top:calc(100% + 10px);inset-inline-start:0;background:#fff;border:1px solid rgba(212,175,55,.5);border-radius:18px;box-shadow:0 20px 45px rgba(61,35,51,.22);padding:14px;z-index:60;min-width:230px">'
+        '<button id="gemegypt-mega-btn" style="background:linear-gradient(135deg,#9e4770,#c86d94);color:#fff;font-weight:800;font-size:13px;padding:8px 14px;border-radius:999px;border:none;cursor:pointer">الأقسام ▾</button>'
+        + '<div id="gemegypt-mega-panel" style="display:none;position:absolute;top:calc(100% + 10px);inset-inline-start:0;background:#fff;border:1px solid rgba(212,175,55,.5);border-radius:18px;box-shadow:0 20px 45px rgba(61,35,51,.22);padding:14px;z-index:60;min-width:230px">'
         + '<div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">'
         + ["الكل", "باقات التوفير", "عطور", "عناية بالبشرة", "مكياج"].map(function (c) {
-            return '<button data-cat="' + c + '" class="karama-mega-item" style="background:' + CREAM + ';border:1px solid rgba(212,175,55,.35);border-radius:12px;padding:10px 8px;font-size:13px;font-weight:700;color:' + PLUM + ';cursor:pointer">' + c + '</button>';
+            return '<button data-cat="' + c + '" class="gemegypt-mega-item" style="background:' + CREAM + ';border:1px solid rgba(212,175,55,.35);border-radius:12px;padding:10px 8px;font-size:13px;font-weight:700;color:' + PLUM + ';cursor:pointer">' + c + '</button>';
           }).join("")
         + '</div></div>';
       actions.insertBefore(wrap, actions.firstChild);
-      var btn = wrap.querySelector("#karama-mega-btn");
-      var panel = wrap.querySelector("#karama-mega-panel");
+      var btn = wrap.querySelector("#gemegypt-mega-btn");
+      var panel = wrap.querySelector("#gemegypt-mega-panel");
       btn.addEventListener("click", function (e) {
         e.stopPropagation();
         panel.style.display = panel.style.display === "none" ? "block" : "none";
       });
       document.addEventListener("click", function () { panel.style.display = "none"; });
-      panel.querySelectorAll(".karama-mega-item").forEach(function (item) {
+      panel.querySelectorAll(".gemegypt-mega-item").forEach(function (item) {
         item.addEventListener("click", function () {
           if (typeof window.setCategory === "function") window.setCategory(item.getAttribute("data-cat"));
           panel.style.display = "none";
@@ -1333,15 +1333,15 @@
   // ---------- 3) Toast on add-to-cart ----------
   function setupToast() {
     try {
-      if (window.__karamaToastReady) return;
-      window.__karamaToastReady = true;
+      if (window.__gemegyptToastReady) return;
+      window.__gemegyptToastReady = true;
       var toast = document.createElement("div");
-      toast.id = "karama-toast";
+      toast.id = "gemegypt-toast";
       toast.style.cssText = "position:fixed;bottom:22px;left:50%;transform:translate(-50%,80px);background:" + INK + ";color:#f3e5ab;font-weight:800;font-size:14px;padding:12px 22px;border-radius:999px;box-shadow:0 14px 34px rgba(0,0,0,.3);z-index:90;transition:transform .35s ease,opacity .35s ease;opacity:0;pointer-events:none;border:1px solid " + GOLD;
       toast.textContent = "🛍️ تمت الإضافة إلى السلة";
       document.body.appendChild(toast);
       var timer = null;
-      window.karamaToast = function (msg) {
+      window.gemegyptToast = function (msg) {
         toast.textContent = msg || "🛍️ تمت الإضافة إلى السلة";
         toast.style.transform = "translate(-50%,0)";
         toast.style.opacity = "1";
@@ -1351,14 +1351,14 @@
           toast.style.opacity = "0";
         }, 2200);
       };
-      if (typeof window.addToCart === "function" && !window.addToCart.__karamaWrapped) {
+      if (typeof window.addToCart === "function" && !window.addToCart.__gemegyptWrapped) {
         var orig = window.addToCart;
         window.addToCart = function (id) {
           var r = orig.apply(this, arguments);
-          window.karamaToast();
+          window.gemegyptToast();
           return r;
         };
-        window.addToCart.__karamaWrapped = true;
+        window.addToCart.__gemegyptWrapped = true;
       }
     } catch (e) { /* never break the page */ }
   }
@@ -1367,11 +1367,11 @@
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init);
   else init();
 })();
-// ===== Karama v14 additions (2026-11-29): shipment tracking modal, favorites modal, offers toggle =====
+// ===== GemEgypt v14 additions (2026-11-29): shipment tracking modal, favorites modal, offers toggle =====
 (function () {
   "use strict";
   var GOLD = "#d4af37", GOLD_D = "#aa820a", ROSE = "#9e4770", ROSE_L = "#c86d94", CREAM = "#faf8f5", INK = "#1c1917", PLUM = "#3d2333";
-  var FAV_KEY = "karama_favs_v1";
+  var FAV_KEY = "gemegypt_favs_v1";
 
   function favIds() { try { return JSON.parse(localStorage.getItem(FAV_KEY) || "[]"); } catch (e) { return []; } }
   function byId(id) { try { return PRODUCTS.find(function (p) { return p.id === id; }); } catch (e) { return null; } }
@@ -1396,16 +1396,16 @@
 
   // ---------- Tracking modal ----------
   function setupTracking() {
-    var ov = makeModal("karama-track-modal", "🚚 تتبع شحنتك",
+    var ov = makeModal("gemegypt-track-modal", "🚚 تتبع شحنتك",
       '<p style="font-size:13px;color:#6b625b;line-height:1.9;margin:0 0 12px">اكتب رقم التتبع اللي وصلك على واتساب بعد تأكيد طلبك، وهنفتحلك حالة الشحنة لحظة بلحظة:</p>'
-      + '<input id="karama-track-input" type="text" placeholder="رقم التتبع (مثال: 123456789)" style="width:100%;box-sizing:border-box;border:1px solid rgba(212,175,55,.6);border-radius:14px;padding:12px;font-size:15px;font-family:inherit;margin-bottom:10px">'
-      + '<p id="karama-track-err" style="display:none;color:#be123c;font-size:13px;font-weight:700;margin:0 0 10px">اكتب رقم التتبع الأول.</p>'
-      + '<button id="karama-track-go" style="width:100%;background:linear-gradient(135deg,#d4af37,#aa820a);color:#1c1917;font-weight:800;font-size:15px;padding:13px;border-radius:999px;border:none;cursor:pointer;font-family:inherit">تتبع الشحنة</button>'
+      + '<input id="gemegypt-track-input" type="text" placeholder="رقم التتبع (مثال: 123456789)" style="width:100%;box-sizing:border-box;border:1px solid rgba(212,175,55,.6);border-radius:14px;padding:12px;font-size:15px;font-family:inherit;margin-bottom:10px">'
+      + '<p id="gemegypt-track-err" style="display:none;color:#be123c;font-size:13px;font-weight:700;margin:0 0 10px">اكتب رقم التتبع الأول.</p>'
+      + '<button id="gemegypt-track-go" style="width:100%;background:linear-gradient(135deg,#d4af37,#aa820a);color:#1c1917;font-weight:800;font-size:15px;padding:13px;border-radius:999px;border:none;cursor:pointer;font-family:inherit">تتبع الشحنة</button>'
       + '<p style="font-size:13px;color:#6b625b;margin:14px 0 8px">مش معاك رقم التتبع؟ كلمنا واتساب برقم موبايلك وهنقولك حالة طلبك فوراً.</p>'
       + '<a href="https://wa.me/201064199914" target="_blank" rel="noopener" style="display:inline-block;background:#25D366;color:#fff;font-weight:800;padding:10px 20px;border-radius:999px;text-decoration:none;font-size:14px">استفسر عبر واتساب</a>');
-    ov.querySelector("#karama-track-go").addEventListener("click", function () {
-      var n = ov.querySelector("#karama-track-input").value.trim();
-      var err = ov.querySelector("#karama-track-err");
+    ov.querySelector("#gemegypt-track-go").addEventListener("click", function () {
+      var n = ov.querySelector("#gemegypt-track-input").value.trim();
+      var err = ov.querySelector("#gemegypt-track-err");
       if (!n) { err.style.display = "block"; return; }
       err.style.display = "none";
       window.open("https://bosta.co/tracking-shipments?track=" + encodeURIComponent(n), "_blank");
@@ -1415,7 +1415,7 @@
 
   // ---------- Favorites modal ----------
   function renderFavs(ov) {
-    var box = ov.querySelector("#karama-favs-list");
+    var box = ov.querySelector("#gemegypt-favs-list");
     var ids = favIds();
     var items = ids.map(byId).filter(Boolean);
     if (!items.length) {
@@ -1443,11 +1443,11 @@
     });
   }
   function setupFavorites() {
-    var ov = makeModal("karama-favs-modal", "❤️ قائمة المفضلة", '<div id="karama-favs-list"></div>');
+    var ov = makeModal("gemegypt-favs-modal", "❤️ قائمة المفضلة", '<div id="gemegypt-favs-list"></div>');
     return ov;
   }
   function updateFavBadge() {
-    var b = document.getElementById("karama-fav-count");
+    var b = document.getElementById("gemegypt-fav-count");
     if (b) b.textContent = favIds().length;
   }
 
@@ -1460,7 +1460,7 @@
   }
   function init() {
     try {
-      if (document.getElementById("karama-track-btn")) return;
+      if (document.getElementById("gemegypt-track-btn")) return;
       var header = document.querySelector("header");
       if (!header) return;
       var actions = header.querySelector(".flex.items-center.gap-2");
@@ -1472,15 +1472,15 @@
       var favsOv = setupFavorites();
 
       var trackBtn = headerBtn("🚚 تتبع شحنتك", "linear-gradient(135deg,#3d2333,#2a1b24)");
-      trackBtn.id = "karama-track-btn";
+      trackBtn.id = "gemegypt-track-btn";
       trackBtn.addEventListener("click", function () { openModal(trackOv); });
 
-      var favBtn = headerBtn('♥ المفضلة <span id="karama-fav-count" style="background:#fff;color:' + ROSE + ';border-radius:999px;padding:0 7px;font-size:12px">0</span>', "linear-gradient(135deg,#9e4770,#c86d94)");
-      favBtn.id = "karama-fav-btn";
+      var favBtn = headerBtn('♥ المفضلة <span id="gemegypt-fav-count" style="background:#fff;color:' + ROSE + ';border-radius:999px;padding:0 7px;font-size:12px">0</span>', "linear-gradient(135deg,#9e4770,#c86d94)");
+      favBtn.id = "gemegypt-fav-btn";
       favBtn.addEventListener("click", function () { renderFavs(favsOv); openModal(favsOv); });
 
       var offersBtn = headerBtn("العروض %", "linear-gradient(135deg,#d4af37,#aa820a)");
-      offersBtn.id = "karama-offers-btn";
+      offersBtn.id = "gemegypt-offers-btn";
       offersBtn.style.color = "#1c1917";
       offersBtn.addEventListener("click", function () {
         var cb = document.getElementById("flt-offers");
@@ -1497,21 +1497,21 @@
         else actions.appendChild(b);
       });
       updateFavBadge();
-      if (typeof window.toggleFav === "function" && !window.toggleFav.__karamaWrapped) {
+      if (typeof window.toggleFav === "function" && !window.toggleFav.__gemegyptWrapped) {
         var orig = window.toggleFav;
         window.toggleFav = function (id, btn) { var r = orig.apply(this, arguments); updateFavBadge(); return r; };
-        window.toggleFav.__karamaWrapped = true;
+        window.toggleFav.__gemegyptWrapped = true;
       }
     } catch (e) { /* never break the page */ }
   }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init);
   else init();
 })();
-// ===== Karama v15 additions (2026-11-29): EN/AR UI language toggle + beauty tips section =====
+// ===== GemEgypt v15 additions (2026-11-29): EN/AR UI language toggle + beauty tips section =====
 (function () {
   "use strict";
   var GOLD = "#d4af37", ROSE = "#9e4770", CREAM = "#faf8f5", INK = "#1c1917", PLUM = "#3d2333";
-  var LANG_KEY = "karama_lang_v1";
+  var LANG_KEY = "gemegypt_lang_v1";
 
   var DICT = {
     "الرئيسية": "Home", "المنتجات": "Products", "باقات الروتين": "Routine Bundles",
@@ -1592,13 +1592,13 @@
 
   function renderLangBtn() {
     try {
-      if (document.getElementById("karama-lang-btn")) return;
+      if (document.getElementById("gemegypt-lang-btn")) return;
       var header = document.querySelector("header");
       if (!header) return;
       var actions = header.querySelector(".flex.items-center.gap-2");
       if (!actions) return;
       var btn = document.createElement("button");
-      btn.id = "karama-lang-btn";
+      btn.id = "gemegypt-lang-btn";
       btn.style.cssText = "background:#fff;color:" + PLUM + ";border:1px solid rgba(212,175,55,.6);font-weight:800;font-size:13px;padding:8px 14px;border-radius:999px;cursor:pointer;white-space:nowrap";
       btn.textContent = getLang() === "en" ? "عربي" : "EN";
       btn.addEventListener("click", function () {
@@ -1614,7 +1614,7 @@
   // ---------- Beauty tips section ----------
   function renderTips() {
     try {
-      if (document.getElementById("karama-tips")) return;
+      if (document.getElementById("gemegypt-tips")) return;
       var footer = document.querySelector("footer");
       if (!footer || !footer.parentNode) return;
       var tips = [
@@ -1624,9 +1624,9 @@
         { icon: "💄", title: "مكياج يومي ثابت", body: "ابدئي ببرايمر خفيف، وطبقات رقيقة من كريم الأساس، وثبّتي ببودرة شفافة على منطقة الـT فقط لإطلالة طبيعية تدوم." }
       ];
       var sec = document.createElement("section");
-      sec.id = "karama-tips";
+      sec.id = "gemegypt-tips";
       sec.className = "max-w-6xl mx-auto px-4 py-10";
-      sec.innerHTML = '<h3 class="karama-section-title font-extrabold mb-5">✨ نصايح الجمال من كرامة</h3>'
+      sec.innerHTML = '<h3 class="gemegypt-section-title font-extrabold mb-5">✨ نصايح الجمال من كرامة</h3>'
         + '<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px">'
         + tips.map(function (t) {
             return '<article style="background:linear-gradient(180deg,#ffffff,#fdf6f8);border:1px solid rgba(212,175,55,.4);border-top:4px solid ' + GOLD + ';border-radius:20px;padding:20px;box-shadow:0 8px 22px rgba(158,71,112,.08)">'
@@ -1670,9 +1670,9 @@
   // ---------- 1) Stock indicator on product cards ----------
   function stockPill(p) {
     var s = Number(p.stock) || 0;
-    if (s <= 0) return '<span class="karama-stock-pill karama-stock-out">نفدت الكمية</span>';
-    if (s <= 3) return '<span class="karama-stock-pill karama-stock-low">آخر قطع متبقية</span>';
-    return '<span class="karama-stock-pill karama-stock-ok">متوفر</span>';
+    if (s <= 0) return '<span class="gemegypt-stock-pill gemegypt-stock-out">نفدت الكمية</span>';
+    if (s <= 3) return '<span class="gemegypt-stock-pill gemegypt-stock-low">آخر قطع متبقية</span>';
+    return '<span class="gemegypt-stock-pill gemegypt-stock-ok">متوفر</span>';
   }
   function wrapCard() {
     if (typeof window.productCardHTML !== "function" || window.productCardHTML._v16) return;
@@ -1696,7 +1696,7 @@
     { label: "العناية الشخصية", db: "عناية بالجسم والاستحمام", sub: "عناية يومية بالجسم والاستحمام" },
     { label: "العطور", db: "عطور وبخاخات الجسم", sub: "عطور أصلية وبخاخات جسم" }
   ];
-  window.karamaFilterCategory = function (dbCat) {
+  window.gemegyptFilterCategory = function (dbCat) {
     try {
       var list = prods().filter(function (p) { return p.category === dbCat; });
       var grid = document.getElementById("products-grid");
@@ -1712,7 +1712,7 @@
   };
   function renderCategoryCards() {
     try {
-      if (document.getElementById("karama-cat-cards")) return;
+      if (document.getElementById("gemegypt-cat-cards")) return;
       var bundles = document.getElementById("bundles");
       if (!bundles || !bundles.parentNode) return;
       var list = prods();
@@ -1721,14 +1721,14 @@
         var inCat = list.filter(function (p) { return p.category === c.db; });
         var withImg = inCat.find(function (p) { return p.imageUrl; });
         var img = withImg ? withImg.imageUrl : "";
-        return '<div class="karama-cat-card" onclick="karamaFilterCategory(\'' + esc(c.db) + '\')">'
+        return '<div class="gemegypt-cat-card" onclick="gemegyptFilterCategory(\'' + esc(c.db) + '\')">'
           + (img ? '<img src="' + esc(img) + '" alt="' + esc(c.label) + '" loading="lazy">' : '<div style="height:150px;background:linear-gradient(135deg,#F5EBE8,#EFE3D8)"></div>')
-          + '<div class="karama-cat-label"><b>' + esc(c.label) + '</b><span>' + esc(c.sub) + ' • ' + inCat.length.toLocaleString("ar-EG") + ' منتج</span></div></div>';
+          + '<div class="gemegypt-cat-label"><b>' + esc(c.label) + '</b><span>' + esc(c.sub) + ' • ' + inCat.length.toLocaleString("ar-EG") + ' منتج</span></div></div>';
       }).join("");
       var sec = document.createElement("section");
-      sec.id = "karama-cat-cards";
+      sec.id = "gemegypt-cat-cards";
       sec.className = "max-w-6xl mx-auto px-4 pt-8";
-      sec.innerHTML = '<h3 class="karama-section-title font-extrabold mb-5">تسوقي حسب القسم</h3>'
+      sec.innerHTML = '<h3 class="gemegypt-section-title font-extrabold mb-5">تسوقي حسب القسم</h3>'
         + '<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:14px">' + cards + '</div>';
       bundles.parentNode.insertBefore(sec, bundles);
     } catch (e) {}
@@ -1743,7 +1743,7 @@
       var wrap = input.parentNode;
       wrap.style.position = "relative";
       var box = document.createElement("div");
-      box.id = "karama-search-suggest";
+      box.id = "gemegypt-search-suggest";
       box.style.display = "none";
       wrap.appendChild(box);
       function hide() { box.style.display = "none"; }
@@ -1791,31 +1791,31 @@
   }
   function renderAdvisor() {
     try {
-      if (document.getElementById("karama-advisor-fab")) return;
+      if (document.getElementById("gemegypt-advisor-fab")) return;
       var fab = document.createElement("button");
-      fab.id = "karama-advisor-fab";
+      fab.id = "gemegypt-advisor-fab";
       fab.type = "button";
       fab.innerHTML = "✨ مساعدة جيم ايجيبت";
       var chat = document.createElement("div");
-      chat.id = "karama-advisor-chat";
+      chat.id = "gemegypt-advisor-chat";
       chat.hidden = true;
-      chat.innerHTML = '<div class="karama-adv-head"><b>✨ مساعدة جيم ايجيبت</b>'
-        + '<button type="button" id="karama-adv-close" style="background:none;border:0;color:#fff;font-size:18px;cursor:pointer;line-height:1">✕</button></div>'
-        + '<div class="karama-adv-body" id="karama-adv-body"></div>';
+      chat.innerHTML = '<div class="gemegypt-adv-head"><b>✨ مساعدة جيم ايجيبت</b>'
+        + '<button type="button" id="gemegypt-adv-close" style="background:none;border:0;color:#fff;font-size:18px;cursor:pointer;line-height:1">✕</button></div>'
+        + '<div class="gemegypt-adv-body" id="gemegypt-adv-body"></div>';
       document.body.appendChild(fab);
       document.body.appendChild(chat);
-      var body = chat.querySelector("#karama-adv-body");
+      var body = chat.querySelector("#gemegypt-adv-body");
 
       function msg(text) {
         var d = document.createElement("div");
-        d.className = "karama-adv-msg";
+        d.className = "gemegypt-adv-msg";
         d.textContent = text;
         body.appendChild(d);
         body.scrollTop = body.scrollHeight;
       }
       function opts(list, cb) {
         var w = document.createElement("div");
-        w.className = "karama-adv-opts";
+        w.className = "gemegypt-adv-opts";
         list.forEach(function (o) {
           var b = document.createElement("button");
           b.type = "button";
@@ -1831,7 +1831,7 @@
         msg("دي ترشيحاتي ليكي من منتجاتنا الأصلية:");
         list.forEach(function (p) {
           var d = document.createElement("div");
-          d.className = "karama-adv-prod";
+          d.className = "gemegypt-adv-prod";
           d.innerHTML = (p.imageUrl ? '<img src="' + esc(p.imageUrl) + '" alt="" loading="lazy">' : '')
             + '<div style="flex:1"><div class="nm">' + esc(p.name) + '</div><div class="pr">' + egp(p.newPrice) + '</div></div>'
             + '<button type="button">أضف للسلة</button>';
@@ -1844,7 +1844,7 @@
       }
       function finish() {
         var w = document.createElement("div");
-        w.className = "karama-adv-opts";
+        w.className = "gemegypt-adv-opts";
         var again = document.createElement("button");
         again.type = "button"; again.textContent = "🔄 ابدئي من جديد";
         again.addEventListener("click", function () { body.innerHTML = ""; start(); });
@@ -1905,25 +1905,25 @@
         chat.hidden = !chat.hidden;
         if (!chat.hidden && !body.children.length) start();
       });
-      chat.querySelector("#karama-adv-close").addEventListener("click", function () { chat.hidden = true; });
+      chat.querySelector("#gemegypt-adv-close").addEventListener("click", function () { chat.hidden = true; });
     } catch (e) {}
   }
 
   // ---------- 5) Mobile bottom navigation ----------
   function renderBottomNav() {
     try {
-      if (document.getElementById("karama-bottom-nav")) return;
+      if (document.getElementById("gemegypt-bottom-nav")) return;
       var nav = document.createElement("nav");
-      nav.id = "karama-bottom-nav";
+      nav.id = "gemegypt-bottom-nav";
       nav.innerHTML =
         '<button type="button" data-act="home"><span class="ic">🏠</span>الرئيسية</button>'
         + '<button type="button" data-act="cats"><span class="ic">🗂️</span>الأقسام</button>'
-        + '<button type="button" data-act="cart"><span class="ic">🛍️</span>السلة<span class="bdg" id="karama-nav-cart-badge" style="display:none">0</span></button>'
+        + '<button type="button" data-act="cart"><span class="ic">🛍️</span>السلة<span class="bdg" id="gemegypt-nav-cart-badge" style="display:none">0</span></button>'
         + '<a href="' + WA + '" target="_blank" rel="noopener"><span class="ic">💬</span>واتساب</a>';
       document.body.appendChild(nav);
       nav.querySelector('[data-act="home"]').addEventListener("click", function () { window.scrollTo({ top: 0, behavior: "smooth" }); });
       nav.querySelector('[data-act="cats"]').addEventListener("click", function () {
-        var t = document.getElementById("karama-cat-cards") || document.getElementById("catalog");
+        var t = document.getElementById("gemegypt-cat-cards") || document.getElementById("catalog");
         if (t) t.scrollIntoView({ behavior: "smooth" });
       });
       nav.querySelector('[data-act="cart"]').addEventListener("click", function () {
@@ -1931,7 +1931,7 @@
       });
       function syncBadge() {
         var src = document.getElementById("cart-badge");
-        var dst = document.getElementById("karama-nav-cart-badge");
+        var dst = document.getElementById("gemegypt-nav-cart-badge");
         if (!src || !dst) return;
         var n = parseInt(src.textContent, 10) || 0;
         dst.textContent = n;

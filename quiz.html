@@ -93,7 +93,7 @@
       if (answers["q-hair"]) cats.push("عناية بالشعر");
       if (!cats.length) cats = ["عناية بالبشرة", "عناية بالشعر"];
       box.innerHTML = '<p style="margin-top:16px;font-weight:700;color:#78716c;">بنجهز لك الاقتراحات…</p>';
-      var cfg = window.KARAMA_CONFIG || {};
+      var cfg = window.GEMEGYPT_CONFIG || {};
       var headers = { apikey: cfg.SUPABASE_ANON_KEY, Authorization: "Bearer " + cfg.SUPABASE_ANON_KEY };
       var url = cfg.SUPABASE_URL + "/rest/v1/products?select=sku,name,category,new_price,image_url&stock=gt.0&category=in.(" + cats.map(function (c) { return '"' + c + '"'; }).join(",") + ")&limit=60";
       fetch(url, { headers: headers }).then(function (r) { return r.json(); }).then(function (rows) {

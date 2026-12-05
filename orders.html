@@ -72,7 +72,7 @@
 
 <script>
 (function(){
-  var cfg = window.KARAMA_CONFIG || {};
+  var cfg = window.GEMEGYPT_CONFIG || {};
   var msg = document.getElementById('msg'), msg2 = document.getElementById('msg2');
   function show(el, text, ok){ el.textContent = text; el.className = ok ? 'ok' : 'err'; }
   if(!cfg.SUPABASE_URL || !cfg.SUPABASE_ANON_KEY){ show(msg, 'إعدادات Supabase مش موجودة في config.js', false); return; }
