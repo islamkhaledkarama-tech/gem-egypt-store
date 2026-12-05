@@ -48,7 +48,7 @@
       stock: Number(r.stock) || 0,
       badge: r.badge || "",
       tags: Array.isArray(r.tags) ? r.tags : [],
-      shortDesc: r.short_desc || "",
+      shortDesc: (r.short_desc || "").replace(/كرامه بيوتي|كرامة بيوتي/g, "جيم ايجيبت"),
       icon: iconFor(cat, name),
       color: COLORS[i % COLORS.length],
       details: (r.details && typeof r.details === "object") ? r.details : {},
@@ -1626,7 +1626,7 @@
       var sec = document.createElement("section");
       sec.id = "gemegypt-tips";
       sec.className = "max-w-6xl mx-auto px-4 py-10";
-      sec.innerHTML = '<h3 class="gemegypt-section-title font-extrabold mb-5">✨ نصايح الجمال من كرامة</h3>'
+      sec.innerHTML = '<h3 class="gemegypt-section-title font-extrabold mb-5">✨ نصايح الجمال من جيم ايجيبت</h3>'
         + '<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px">'
         + tips.map(function (t) {
             return '<article style="background:linear-gradient(180deg,#ffffff,#fdf6f8);border:1px solid rgba(212,175,55,.4);border-top:4px solid ' + GOLD + ';border-radius:20px;padding:20px;box-shadow:0 8px 22px rgba(158,71,112,.08)">'
