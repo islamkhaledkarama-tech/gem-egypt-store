@@ -2,7 +2,7 @@
 <html lang="ar" dir="rtl">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>جيم ايجيبت | مستحضرات التجميل والعطور الأصلية</title>
   <meta name="description" content="جيم ايجيبت — متجر مستحضرات التجميل والعطور الأصلية في مصر: عناية بالبشرة والشعر، مكياج، وعطور أصلية مع توصيل لباب البيت ودفع عند الاستلام." />
   <meta name="keywords" content="جيم ايجيبت, مستحضرات تجميل, عطور أصلية, عناية بالبشرة, عناية بالشعر, مكياج, مصر" />
@@ -281,6 +281,24 @@
     ::-webkit-scrollbar-thumb { background: linear-gradient(var(--k-gold), var(--k-rose)); border-radius: 99px; }
     ::-webkit-scrollbar-track { background: var(--k-blush); }
     ::selection { background: var(--k-rose); color: #ffffff; }
+
+    /* ===== Mobile standards — iPhone/Android (2026-12-05) ===== */
+    html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+    body { -webkit-tap-highlight-color: transparent; }
+    input, select, textarea { font-size: 16px; } /* prevents iOS focus auto-zoom */
+    #products-grid img, #bundles-grid img { aspect-ratio: 1 / 1; object-fit: cover; width: 100%; }
+    @media (max-width: 767px) {
+      body { padding-bottom: calc(72px + env(safe-area-inset-bottom)) !important; }
+      .gemegypt-bottom-nav { padding-bottom: env(safe-area-inset-bottom) !important; }
+      .gemegypt-bottom-nav a, .gemegypt-bottom-nav button { min-height: 48px; }
+      .gemegypt-advisor-fab { bottom: calc(84px + env(safe-area-inset-bottom)) !important; }
+      #products-grid button, #bundles-grid button { min-height: 44px; }
+      header .max-w-6xl { padding-left: 12px; padding-right: 12px; }
+    }
+    @media (max-width: 380px) {
+      #products-grid { gap: 10px; }
+      .gemegypt-card-title { font-size: 13px; }
+    }
   </style>
 </head>
 <body class="font-sans antialiased selection:bg-brand-gold selection:text-white">
