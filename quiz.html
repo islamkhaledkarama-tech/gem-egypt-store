@@ -4,6 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>اختبار البشرة والشعر | جيم ايجيبت</title>
+  <meta name="description" content="اختبار سريع من جيم ايجيبت: اكتشفي نوع بشرتك وشعرك واحصلي على روتين عناية مقترح ومنتجات مناسبة من متجرنا." />
   <meta name="theme-color" content="#4a112f">
   <link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png">
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -18,9 +19,11 @@
     h1 { color: #4a112f; font-size: 26px; margin-bottom: 6px; }
     h2 { color: #4a112f; font-size: 18px; margin: 22px 0 8px; }
     .opts { display: flex; flex-wrap: wrap; gap: 8px; }
-    .opt { background: #fff; border: 1.5px solid #e7e5e4; border-radius: 999px; padding: 9px 18px; font-weight: 700; font-size: 14px; cursor: pointer; font-family: inherit; }
+    .opt { background: #fff; border: 1.5px solid #e7e5e4; border-radius: 999px; padding: 9px 18px; font-weight: 700; font-size: 14px; cursor: pointer; font-family: inherit; min-height: 44px; }
     .opt.sel { background: #4a112f; color: #f5c86b; border-color: #4a112f; }
-    #result-btn { width: 100%; background: #c9a24b; color: #4a112f; font-weight: 800; font-size: 16px; padding: 14px; border-radius: 12px; border: none; cursor: pointer; font-family: inherit; margin-top: 26px; }
+    #result-btn { width: 100%; background: #c9a24b; color: #4a112f; font-weight: 800; font-size: 16px; padding: 14px; border-radius: 12px; border: none; cursor: pointer; font-family: inherit; margin-top: 26px; min-height: 52px; }
+    .routine { background: #fff; border: 1px solid #f0e6da; border-top: 4px solid #c9a24b; border-radius: 16px; padding: 18px; margin-top: 16px; font-size: 15px; color: #44403c; }
+    .routine b { color: #4a112f; }
     .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 12px; margin-top: 14px; }
     .card { background: #fff; border: 1px solid #f0e6da; border-radius: 14px; overflow: hidden; }
     .card img { width: 100%; height: 130px; object-fit: cover; display: block; }
@@ -39,34 +42,59 @@
     <div class="tag">مستحضرات التجميل والعطور الأصلية</div>
   </header>
   <main>
-    <h1>اختبار سريع: روتينك المناسب ✨</h1>
-    <p style="color:#57534e;font-size:14px;">جاوبي على 3 أسئلة وهنقترح لك منتجات تناسب بشرتك وشعرك من متجرنا.</p>
+    <h1>اختبار البشرة والشعر ✨</h1>
+    <p style="color:#57534e;font-size:14px;">جاوبي على 6 أسئلة سريعة (أقل من دقيقة) وهنقترح لك روتين عناية متكامل ومنتجات تناسب بشرتك وشعرك من متجر جيم ايجيبت. الاختبار استرشادي ولا يغني عن استشارة طبيب جلدية عند وجود مشكلة طبية.</p>
 
-    <h2>1) نوع بشرتك؟</h2>
+    <h2>1) بشرتك بتحسي بيها إزاي على الضهر (منتصف اليوم)؟</h2>
     <div class="opts" id="q-skin">
-      <button class="opt" data-v="جافة">جافة</button>
-      <button class="opt" data-v="دهنية">دهنية</button>
-      <button class="opt" data-v="مختلطة">مختلطة</button>
-      <button class="opt" data-v="حساسة">حساسة</button>
+      <button class="opt" data-v="جافة">مشدودة وجافة</button>
+      <button class="opt" data-v="عادية">مريحة ومتوازنة</button>
+      <button class="opt" data-v="مختلطة">لامعة في الجبهة والأنف بس</button>
+      <button class="opt" data-v="دهنية">لامعة ودهنية في كل وشي</button>
     </div>
 
     <h2>2) أكتر حاجة مضايقاكي في بشرتك؟</h2>
     <div class="opts" id="q-concern">
-      <button class="opt" data-v="جفاف">جفاف وشد</button>
-      <button class="opt" data-v="حبوب">حبوب ومسام</button>
-      <button class="opt" data-v="تصبغات">تصبغات وبقع</button>
-      <button class="opt" data-v="تجاعيد">خطوط وتجاعيد</button>
+      <button class="opt" data-v="جفاف">جفاف وشد وقشور</button>
+      <button class="opt" data-v="حبوب">حبوب ومسام واسعة</button>
+      <button class="opt" data-v="تصبغات">تصبغات وبقع وعدم توحيد لون</button>
+      <button class="opt" data-v="تجاعيد">خطوط وتجاعيد وترهل</button>
+      <button class="opt" data-v="بهتان">بهتان وقلة نضارة</button>
     </div>
 
-    <h2>3) نوع شعرك؟</h2>
+    <h2>3) بشرتك حساسة؟ بتتفاعل مع المنتجات الجديدة؟</h2>
+    <div class="opts" id="q-sensitive">
+      <button class="opt" data-v="حساسة">أيوه، بتتحسس بسرعة</button>
+      <button class="opt" data-v="أحياناً">أحياناً</button>
+      <button class="opt" data-v="لا">لا، بتتحمل أغلب المنتجات</button>
+    </div>
+
+    <h2>4) هدفك الأساسي من الروتين؟</h2>
+    <div class="opts" id="q-goal">
+      <button class="opt" data-v="ترطيب">ترطيب ونعومة</button>
+      <button class="opt" data-v="صفاء">بشرة صافية من غير حبوب</button>
+      <button class="opt" data-v="توحيد">توحيد لون وتفتيح البقع</button>
+      <button class="opt" data-v="شباب">مظهر أصغر وشد البشرة</button>
+      <button class="opt" data-v="نضارة">نضارة وإشراق</button>
+    </div>
+
+    <h2>5) نوع شعرك وأكتر مشكلة فيه؟</h2>
     <div class="opts" id="q-hair">
       <button class="opt" data-v="جاف">جاف وهايش</button>
-      <button class="opt" data-v="دهني">دهني</button>
-      <button class="opt" data-v="مصبوغ">مصبوغ / معالج</button>
-      <button class="opt" data-v="تساقط">بيتساقط</button>
+      <button class="opt" data-v="دهني">دهني وبيتزيت بسرعة</button>
+      <button class="opt" data-v="مصبوغ">مصبوغ / معالج كيميائياً</button>
+      <button class="opt" data-v="تساقط">بيتساقط وضعيف</button>
+      <button class="opt" data-v="مجعد">مجعد وكيرلي</button>
     </div>
 
-    <button id="result-btn" onclick="showResults()">شوفي اقتراحاتنا ليكي 💄</button>
+    <h2>6) تحبي روتينك يكون قد إيه؟</h2>
+    <div class="opts" id="q-size">
+      <button class="opt" data-v="بسيط">بسيط: منتج أو اتنين</button>
+      <button class="opt" data-v="متوسط">متوسط: 3 خطوات</button>
+      <button class="opt" data-v="كامل">روتين كامل متكامل</button>
+    </div>
+
+    <button id="result-btn" onclick="showResults()">شوفي روتينك المقترح 💄</button>
     <div id="results"></div>
     <a class="wa" href="https://wa.me/201064199914" target="_blank" rel="noopener">محتاجة مساعدة في الاختيار؟ كلمنا واتساب</a>
   </main>
@@ -86,29 +114,54 @@
       });
     });
 
+    function routineText() {
+      var skin = answers["q-skin"] || "عادية";
+      var concern = answers["q-concern"] || "";
+      var sensitive = answers["q-sensitive"] === "حساسة";
+      var size = answers["q-size"] || "متوسط";
+      var steps = [];
+      steps.push("غسول لطيف مناسب لبشرة " + skin + " (صباحاً ومساءً)");
+      if (size !== "بسيط") {
+        var serum = { "جفاف": "سيروم مرطب بالهيالورونيك أسيد", "حبوب": "سيروم منقي للمسام (نياسيناميد أو ساليسيليك)", "تصبغات": "سيروم فيتامين C أو نياسيناميد لتوحيد اللون", "تجاعيد": "سيروم ريتينول أو ببتيدات لشد البشرة (مساءً)", "بهتان": "سيروم فيتامين C للنضارة والإشراق" }[concern] || "سيروم مغذي مناسب لنوع بشرتك";
+        steps.push(serum);
+      }
+      steps.push("مرطب " + (skin === "دهنية" ? "خفيف جل" : skin === "جافة" ? "غني وكريمي" : "متوازن"));
+      steps.push("واقي شمس SPF 50 كل صباح — أهم خطوة لحماية بشرتك من التصبغات والتجاعيد");
+      if (size === "كامل") steps.push("مقشر لطيف مرة أو مرتين أسبوعياً + ماسك مرطب أسبوعي");
+      var hair = answers["q-hair"];
+      var hairText = "";
+      if (hair) {
+        var hairMap = { "جاف": "شامبو مرطب خالي من السلفات + بلسم عميق + سيروم أرغان للأطراف", "دهني": "شامبو منقي للفروة الدهنية + بلسم خفيف على الأطراف بس", "مصبوغ": "شامبو وبلسم مخصصين للشعر المصبوغ + ماسك إصلاح أسبوعي", "تساقط": "شامبو ضد التساقط + أمبولات أو تونيك لتقوية البصيلات", "مجعد": "روتين كيرلي: شامبو مرطب + ليف إن + كريم تحديد تموجات" };
+        hairText = "<br><b>روتين شعرك:</b> " + (hairMap[hair] || "شامبو وبلسم مناسبين لنوع شعرك") + ".";
+      }
+      return "<b>نوع بشرتك:</b> " + skin + (sensitive ? " وحساسة — اختاري منتجات لطيفة خالية من العطور القوية وجرّبي أي منتج جديد على منطقة صغيرة الأول" : "") + ".<br><b>روتينك المقترح:</b> " + steps.join(" ← ") + "." + hairText + "<br>تقدري تلاقي الروتين الكامل جاهز في <a href='/#bundles'>باقات الروتين</a> بسعر أوفر، أو اختاري من الاقتراحات دي:";
+    }
+
     function showResults() {
       var box = document.getElementById("results");
       var cats = [];
-      if (answers["q-skin"] || answers["q-concern"]) cats.push("عناية بالبشرة");
+      if (answers["q-skin"] || answers["q-concern"] || answers["q-goal"]) cats.push("عناية بالبشرة");
       if (answers["q-hair"]) cats.push("عناية بالشعر");
       if (!cats.length) cats = ["عناية بالبشرة", "عناية بالشعر"];
-      box.innerHTML = '<p style="margin-top:16px;font-weight:700;color:#78716c;">بنجهز لك الاقتراحات…</p>';
+      box.innerHTML = '<p style="margin-top:16px;font-weight:700;color:#78716c;">بنجهز لك الروتين والاقتراحات…</p>';
       var cfg = window.GEMEGYPT_CONFIG || {};
       var headers = { apikey: cfg.SUPABASE_ANON_KEY, Authorization: "Bearer " + cfg.SUPABASE_ANON_KEY };
       var url = cfg.SUPABASE_URL + "/rest/v1/products?select=sku,name,category,new_price,image_url&stock=gt.0&category=in.(" + cats.map(function (c) { return '"' + c + '"'; }).join(",") + ")&limit=60";
       fetch(url, { headers: headers }).then(function (r) { return r.json(); }).then(function (rows) {
         rows = rows.filter(function (p) { return p.image_url; }).slice(0, 8);
-        if (!rows.length) { box.innerHTML = '<p style="margin-top:16px;">كلمنا واتساب وهنساعدك تختاري الأنسب.</p>'; return; }
-        var html = '<h2>اقتراحاتنا ليكي 🌸</h2><div class="grid">';
-        rows.forEach(function (p) {
-          html += '<div class="card"><img src="' + p.image_url + '" alt="" loading="lazy"><div class="b"><div class="n"></div><div class="p">' + Number(p.new_price).toLocaleString("ar-EG") + ' ج.م</div></div><a href="/">شوفيه في المتجر</a></div>';
-        });
-        html += '</div>';
+        var html = '<div class="routine">' + routineText() + '</div>';
+        if (rows.length) {
+          html += '<h2>منتجات مقترحة ليكي 🌸</h2><div class="grid">';
+          rows.forEach(function (p) {
+            html += '<div class="card"><img src="' + p.image_url + '" alt="" loading="lazy"><div class="b"><div class="n"></div><div class="p">' + Number(p.new_price).toLocaleString("ar-EG") + ' ج.م</div></div><a href="/">شوفيه في المتجر</a></div>';
+          });
+          html += '</div>';
+        }
         box.innerHTML = html;
         var names = box.querySelectorAll(".card .n");
         rows.forEach(function (p, i) { names[i].textContent = p.name; });
       }).catch(function () {
-        box.innerHTML = '<p style="margin-top:16px;">حصلت مشكلة بسيطة، كلمنا واتساب وهنساعدك.</p>';
+        box.innerHTML = '<div class="routine">' + routineText() + '</div><p style="margin-top:12px;">كلمنا واتساب وهنساعدك تختاري المنتجات المناسبة لروتينك.</p>';
       });
     }
   </script>

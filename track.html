@@ -4,6 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>تتبع الطلب | جيم ايجيبت</title>
+  <meta name="description" content="تتبع شحنتك من متجر جيم ايجيبت برقم التتبع، وتعرف على حالات الطلب من التأكيد حتى التسليم." />
   <meta name="theme-color" content="#4a112f">
   <link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png">
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -15,10 +16,14 @@
     header .tag { color: #c9a24b; font-size: 13px; font-weight: 700; }
     main { max-width: 640px; margin: 0 auto; padding: 28px 18px 60px; }
     h1 { color: #4a112f; font-size: 26px; margin-bottom: 6px; }
+    h2 { color: #4a112f; font-size: 18px; margin-top: 26px; }
     p, li { font-size: 15px; color: #44403c; }
     .card { background: #fff; border: 1px solid #f0e6da; border-top: 4px solid #c9a24b; border-radius: 16px; padding: 20px; margin-top: 16px; }
-    input { width: 100%; box-sizing: border-box; border: 1px solid #d6d3d1; border-radius: 12px; padding: 12px; font-size: 15px; font-family: inherit; margin-bottom: 10px; }
-    button { width: 100%; background: #4a112f; color: #fff; font-weight: 800; font-size: 15px; padding: 13px; border-radius: 12px; border: none; cursor: pointer; font-family: inherit; }
+    input { width: 100%; box-sizing: border-box; border: 1px solid #d6d3d1; border-radius: 12px; padding: 12px; font-size: 16px; font-family: inherit; margin-bottom: 10px; }
+    button { width: 100%; background: #4a112f; color: #fff; font-weight: 800; font-size: 15px; padding: 13px; border-radius: 12px; border: none; cursor: pointer; font-family: inherit; min-height: 48px; }
+    .steps { list-style: none; padding: 0; margin-top: 10px; }
+    .steps li { background: #fff; border: 1px solid #f0e6da; border-radius: 12px; padding: 10px 14px; margin-top: 8px; font-size: 14px; }
+    .steps b { color: #4a112f; }
     .wa { display: inline-block; background: #059669; color: #fff; font-weight: 800; padding: 12px 22px; border-radius: 12px; text-decoration: none; margin-top: 18px; }
     footer { background: #4a112f; color: #d6d3d1; text-align: center; padding: 22px 16px; font-size: 13px; }
     footer a { color: #c9a24b; text-decoration: none; font-weight: 700; margin: 0 8px; }
@@ -33,11 +38,24 @@
     <h1>تتبع طلبك 🚚</h1>
     <p>بعد تأكيد طلبك بنبعتلك <strong>رقم التتبع</strong> على واتساب. اكتبه هنا عشان تشوف حالة الشحنة لحظة بلحظة:</p>
     <div class="card">
-      <input id="track-num" type="text" placeholder="رقم التتبع (مثال: 123456789)" />
+      <input id="track-num" type="text" inputmode="numeric" placeholder="رقم التتبع (مثال: 123456789)" />
       <button onclick="trackOrder()">تتبع الشحنة</button>
       <p id="track-err" style="color:#be123c;font-size:13px;font-weight:700;display:none;">اكتب رقم التتبع الأول.</p>
     </div>
-    <p style="margin-top:18px;">مش معاك رقم التتبع؟ كلمنا واتساب برقم موبايلك وهنقولك حالة طلبك فوراً.</p>
+
+    <h2>حالات الطلب — يعني إيه؟</h2>
+    <ul class="steps">
+      <li>📝 <b>طلب جديد:</b> استلمنا طلبك وبنراجعه للتأكيد معاك على واتساب.</li>
+      <li>✅ <b>تم التأكيد:</b> أكدنا الطلب معاك وبنجهزه في المخزن.</li>
+      <li>📦 <b>تم الشحن:</b> الشحنة خرجت مع شركة الشحن وبقى ليها رقم تتبع.</li>
+      <li>🚚 <b>في الطريق / خرج للتوصيل:</b> المندوب في طريقه ليك — خلي موبايلك متاح.</li>
+      <li>🎉 <b>تم التسليم:</b> وصل طلبك. لو الدفع عند الاستلام، ادفع للمندوب بعد معاينة الشحنة.</li>
+    </ul>
+
+    <h2>مدة التوصيل المتوقعة</h2>
+    <p>القاهرة والجيزة والقليوبية: 1–2 يوم عمل. الإسكندرية والدلتا: 2–3 أيام عمل. الصعيد ومدن القناة وباقي المحافظات: 2–4 أيام عمل. لو عدت المدة وطلبك لسه موصلش، كلمنا واتساب وهنراجع الشحنة فوراً.</p>
+
+    <p style="margin-top:18px;">مش معاك رقم التتبع؟ كلمنا واتساب برقم موبايلك اللي طلبت بيه وهنقولك حالة طلبك فوراً. ولو عندك حساب في المتجر، تقدر تشوف سجل طلباتك من صفحة حسابك.</p>
     <a class="wa" href="https://wa.me/201064199914" target="_blank" rel="noopener">استفسر عن طلبك عبر واتساب</a>
   </main>
   <footer>
