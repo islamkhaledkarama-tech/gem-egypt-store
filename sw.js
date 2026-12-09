@@ -1,5 +1,5 @@
 /* Gem Egypt PWA service worker — network-first for pages, cache-first for static assets */
-const CACHE = 'gem-egypt-v1';
+const CACHE = 'gem-egypt-v2';
 const CORE = ['/', '/index.html', '/manifest.json', '/icon-192.png', '/icon-512.png', '/config.js', '/supabase-loader.js'];
 
 self.addEventListener('install', (e) => {
