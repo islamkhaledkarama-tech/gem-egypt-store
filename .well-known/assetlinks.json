@@ -1,0 +1,8 @@
+  [{
+      "relation": ["delegate_permission/common.handle_all_urls"],
+      "target": {
+        "namespace": "android_app",
+        "package_name": "com.gemegypt.app",
+        "sha256_cert_fingerprints": ["D9:B3:D1:5C:6A:A3:04:60:FA:27:F0:DE:7B:97:7F:EF:63:1D:B8:1D:6E:70:7B:C7:43:69:5B:F0:90:EC:E6:E2"]
+      }
+    }]
