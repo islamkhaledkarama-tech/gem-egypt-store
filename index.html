@@ -536,6 +536,16 @@
     </div>
     <div class="max-w-6xl mx-auto border-t border-stone-800 mt-8 pt-4 text-center">
       <a href="/gemegypt.apk" download class="inline-block bg-white/10 hover:bg-white/20 text-white font-bold text-xs px-4 py-2.5 rounded-xl transition mb-3">📱 نزّل تطبيق جيم ايجيبت للأندرويد</a>
+      <button onclick="showIosInstall()" class="inline-flex items-center gap-2 bg-white/10 hover:bg-white/20 text-white font-bold text-xs px-4 py-2.5 rounded-xl transition mb-3"><img src="/icon-192.png" alt="جيم ايجيبت" class="w-5 h-5 rounded"> نزّل تطبيق جيم ايجيبت للآيفون</button>
+      <div id="ios-install" class="hidden fixed inset-0 z-[90] bg-black/60 flex items-center justify-center p-4" onclick="if(event.target===this)this.classList.add('hidden')">
+        <div class="bg-white rounded-3xl max-w-sm w-full p-6 text-center">
+          <img src="/logo.png" alt="جيم ايجيبت" class="h-14 mx-auto mb-3">
+          <h3 class="font-black text-lg mb-2">تطبيق جيم ايجيبت للآيفون</h3>
+          <p class="text-sm text-stone-600 leading-7">افتح المتجر من متصفح <b>Safari</b>، ودوس زر المشاركة <b>⬆️</b>، وبعدين اختار <b>«إضافة إلى الشاشة الرئيسية»</b>. هتلاقي أيقونة جيم ايجيبت على شاشتك زي أي تطبيق.</p>
+          <button onclick="document.getElementById('ios-install').classList.add('hidden')" class="mt-4 bg-brand-ink text-white font-bold px-6 py-2.5 rounded-xl">تمام</button>
+        </div>
+      </div>
+      <script>function showIosInstall(){document.getElementById('ios-install').classList.remove('hidden');}</script>
       <p class="text-xs text-stone-500">© 2026 جيم ايجيبت — جميع الحقوق محفوظة</p>
     </div>
   </footer>
