@@ -1218,7 +1218,10 @@
       if (!cart.length) return;
       const waWindow = window.open("", "_blank");
       try {
-        const botRes = await fetch("/api/bot-check", { method: "POST" });
+        const botRes = await Promise.race([
+          fetch("/api/bot-check", { method: "POST" }),
+          new Promise((_, reject) => setTimeout(() => reject(new Error("timeout")), 4000))
+        ]);
         if (botRes.status === 403) { if (waWindow) waWindow.close(); alert("عذراً، لم نتمكن من التحقق من طلبك. حاول مرة أخرى أو تواصل معنا عبر واتساب."); return; }
       } catch (err) { /* fail open: never block a real customer */ }
       window.__waWindow = waWindow;
