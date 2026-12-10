@@ -302,6 +302,7 @@
       #products-grid { gap: 10px; }
       .gemegypt-card-title { font-size: 13px; }
     }
+    body:has(#cart-drawer:not(.hidden)) #account-btn { display: none !important; }
   </style>
   <!-- Google Analytics -->
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-8ZCYV6J7E9"></script>
@@ -1241,7 +1242,7 @@
       const estimates = { "القاهرة والجيزة": "1–2 يوم عمل", "الإسكندرية والدلتا": "2–3 أيام عمل", "الصعيد ومدن القناة": "3–5 أيام عمل" };
 
       const msg = [
-        "🛍️ *طلب جديد — متجر جيم ايجيبت*",
+        "🛒 *طلب جديد — متجر جيم ايجيبت*",
         "----------------------------",
         `👤 الاسم: ${name}`,
         `📱 الهاتف: ${phone}`,
@@ -1253,7 +1254,7 @@
         ...lines,
         "----------------------------",
         `المجموع الفرعي: ${subtotal} ج.م`,
-        discount > 0 ? `خصم الدفع الإلكتروني: -${discount} ج.م` : null,
+        discount > 0 ? `${payment === "card" || payment === "prepaid" ? "خصم الدفع الإلكتروني" : "خصم الدفع كاش (5%)"}: -${discount} ج.م` : null,
         couponDiscount > 0 ? `خصم الكوبون (${appliedCoupon}): -${couponDiscount} ج.م` : null,
         `الشحن: ${shipping === 0 ? "مجاني" : shipping + " ج.م"}`,
         giftFee > 0 ? `تغليف هدايا: ${giftFee} ج.م 🎁` : null,
