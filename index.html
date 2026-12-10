@@ -1213,9 +1213,13 @@
         : `أضف منتجات بقيمة ${formatEGP(remaining)} للحصول على شحن مجاني`;
     }
 
-    function submitWhatsAppOrder(e) {
+    async function submitWhatsAppOrder(e) {
       e.preventDefault();
       if (!cart.length) return;
+      try {
+        const botRes = await fetch("/api/bot-check", { method: "POST" });
+        if (botRes.status === 403) { alert("عذراً، لم نتمكن من التحقق من طلبك. حاول مرة أخرى أو تواصل معنا عبر واتساب."); return; }
+      } catch (err) { /* fail open: never block a real customer */ }
       if (window.fbq) { fbq('track', 'InitiateCheckout', { currency: 'EGP', num_items: cart.reduce((s, i) => s + i.qty, 0) }); fbq('track', 'Purchase', { currency: 'EGP', content_type: 'product', content_ids: cart.map(i => String(i.id)) }); }
 
       const name = document.getElementById("cust-name").value.trim();
@@ -1282,5 +1286,9 @@
 <script src="/pwa-register.js"></script>
 <button id="pwa-install-btn" onclick="gemegyptInstallApp()" style="display:none;position:fixed;bottom:16px;inset-inline-start:16px;z-index:9999;background:#4a112f;color:#f5c86b;border:1px solid #f5c86b;border-radius:999px;padding:12px 20px;font-size:16px;align-items:center;gap:8px;box-shadow:0 4px 16px rgba(0,0,0,.3);cursor:pointer">📲 ثبّت التطبيق</button>
   <a href="https://wa.me/201064199914" target="_blank" rel="noopener" aria-label="تواصل عبر واتساب" class="gemegypt-whatsapp-float">💬 واتساب</a>
+<script type="module">
+  import { initBotId } from "/botid-client.js";
+  initBotId({ protect: [{ path: "/api/bot-check", method: "POST" }] });
+</script>
 </body>
 </html>
