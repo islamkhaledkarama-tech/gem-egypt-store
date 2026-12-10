@@ -319,6 +319,10 @@
   fbq('track','PageView');
   </script>
   <noscript><img height="1" width="1" style="display:none" src="https://www.facebook.com/tr?id=1694310152248386&ev=PageView&noscript=1"/></noscript>
+  <script>
+    window.si = window.si || function () { (window.siq = window.siq || []).push(arguments); };
+  </script>
+  <script defer src="/_vercel/speed-insights/script.js"></script>
 </head>
 <body class="font-sans antialiased selection:bg-brand-gold selection:text-white">
 
@@ -1307,6 +1311,5 @@
   import { initBotId } from "/botid-client.js";
   initBotId({ protect: [{ path: "/api/bot-check", method: "POST" }] });
 </script>
-<script defer src="/_vercel/speed-insights/script.js"></script>
 </body>
 </html>
