@@ -304,6 +304,118 @@
     }
     body:has(#cart-drawer:not(.hidden)) #account-btn { display: none !important; }
   </style>
+  <style id="gemegypt-responsive-v17">
+    /* ===== تنسيق موحّد لكل المناطق: موبايل/تابلت/كمبيوتر/تطبيق (2026-12-11) ===== */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body { overflow-x: clip; max-width: 100%; }
+    body { min-height: 100dvh; }
+    img, video, iframe { max-width: 100%; height: auto; }
+    button, a, input, select, textarea, label { -webkit-tap-highlight-color: transparent; }
+    button, [role="button"] { touch-action: manipulation; }
+    /* شبكة المنتجات: 2 موبايل / 3 تابلت / 4 كمبيوتر */
+    #products-grid { grid-template-columns: repeat(2, minmax(0,1fr)) !important; }
+    @media (min-width: 640px) { #products-grid { grid-template-columns: repeat(3, minmax(0,1fr)) !important; } }
+    @media (min-width: 1024px) { #products-grid { grid-template-columns: repeat(4, minmax(0,1fr)) !important; } }
+    #bundles-grid { grid-template-columns: repeat(1, minmax(0,1fr)) !important; }
+    @media (min-width: 480px) { #bundles-grid { grid-template-columns: repeat(2, minmax(0,1fr)) !important; } }
+    @media (min-width: 1024px) { #bundles-grid { grid-template-columns: repeat(3, minmax(0,1fr)) !important; } }
+    #products-grid article, #bundles-grid article { min-width: 0; display: flex; flex-direction: column; }
+    #products-grid article button, #bundles-grid article button { width: 100%; white-space: normal; line-height: 1.4; }
+    /* شاشات كبيرة: عرض أوسع متناسق */
+    @media (min-width: 1280px) { .max-w-6xl { max-width: 80rem; } }
+    /* أزرار التطبيق في الفوتر: عرض متساوٍ ومحاذاة واحدة */
+    footer .border-t > a[download], footer .border-t > button[onclick*="showIosInstall"] {
+      display: inline-flex !important; align-items: center; justify-content: center; gap: 8px;
+      width: min(300px, 100%); height: 48px; min-height: 48px; margin-inline: 4px; vertical-align: top; text-align: center;
+    }
+    /* درج السلة والنوافذ */
+    #cart-drawer aside { width: min(100vw, 28rem) !important; height: 100dvh; padding-bottom: env(safe-area-inset-bottom); }
+    #product-modal > div, #advisor-modal > div, #account-modal > div, #ios-install > div {
+      width: min(32rem, calc(100vw - 24px)) !important; max-height: calc(100dvh - 24px) !important;
+    }
+    #gemegypt-newsletter > div { width: min(380px, calc(100vw - 32px)) !important; max-height: calc(100dvh - 32px); overflow-y: auto; }
+    /* أزرار إغلاق النوافذ */
+    #product-modal button, #advisor-modal button { min-width: 44px; min-height: 44px; }
+    /* شرائح التصنيفات: تمرير أفقي من غير قص */
+    #category-tabs { scrollbar-width: none; -webkit-overflow-scrolling: touch; }
+    #category-tabs button { flex: none; white-space: nowrap; min-height: 44px; padding-inline: 16px; }
+    /* الفلاتر */
+    #gemegypt-filters input, #gemegypt-filters select, #gemegypt-filters label { min-height: 44px; }
+    /* صفوف أفقية (الأكثر مبيعاً...) */
+    .gemegypt-hscroll > div { min-width: 210px !important; max-width: 210px !important; }
+    @media (min-width: 768px) { .gemegypt-hscroll > div { min-width: 240px !important; max-width: 240px !important; } }
+    /* بطاقات الأقسام */
+    #gemegypt-cat-cards > div { grid-template-columns: repeat(2, minmax(0,1fr)) !important; }
+    @media (min-width: 640px) { #gemegypt-cat-cards > div { grid-template-columns: repeat(3, minmax(0,1fr)) !important; } }
+    @media (min-width: 1024px) { #gemegypt-cat-cards > div { grid-template-columns: repeat(4, minmax(0,1fr)) !important; } }
+    .gemegypt-cat-card img { height: 120px; }
+    @media (min-width: 768px) { .gemegypt-cat-card img { height: 150px; } }
+
+    @media (max-width: 767px) {
+      /* أهداف لمس 44px لكل الأزرار والروابط الزرّية */
+      header button, header nav a, .gemegypt-hero-cta, section.relative.overflow-hidden button,
+      section.relative.overflow-hidden a, footer button, footer .border-t > a[download],
+      #cart-drawer button, #checkout-form input, #checkout-form select, #checkout-form label,
+      #gemegypt-adv-close, .gemegypt-adv-opts button, .gemegypt-adv-prod button,
+      #account-btn, #gemegypt-advisor-fab { min-height: 44px; }
+      footer a[aria-label] { width: 44px !important; height: 44px !important; }
+      footer nav a { display: inline-flex; align-items: center; min-height: 36px; }
+      /* الهيدر مدمج من غير زحمة */
+      header .max-w-6xl { flex-wrap: nowrap; gap: 8px; }
+      header img { max-width: 76px !important; height: 30px !important; }
+      header h1 { font-size: 15px !important; }
+      header p { display: none; }
+      header button { padding-inline: 12px !important; white-space: nowrap; }
+      /* الهيرو: أزرار بعرض كامل متساوية */
+      section.relative.overflow-hidden .flex.flex-wrap { flex-direction: column; align-items: stretch; }
+      section.relative.overflow-hidden .flex.flex-wrap > a,
+      section.relative.overflow-hidden .flex.flex-wrap > button {
+        display: inline-flex; align-items: center; justify-content: center; width: 100%; text-align: center;
+      }
+      section.relative.overflow-hidden .grid-cols-2 { gap: 10px; }
+      .gemegypt-trust-badge { display: flex; align-items: center; justify-content: center; min-height: 52px; font-size: 12.5px; }
+      /* الفلاتر: صفّين متناسقين */
+      #gemegypt-filters { display: grid !important; grid-template-columns: 1fr 1fr; }
+      #gemegypt-filters input, #gemegypt-filters select, #gemegypt-filters label { width: 100% !important; justify-content: center; }
+      /* شريط التنقل السفلي + منطقة الأمان */
+      #gemegypt-bottom-nav { padding-bottom: env(safe-area-inset-bottom); }
+      #gemegypt-bottom-nav a, #gemegypt-bottom-nav button { min-height: 54px; justify-content: center; }
+      /* أزرار عائمة: من غير تداخل (مساعد شمال، حسابي يمين) */
+      #gemegypt-advisor-fab { bottom: calc(66px + env(safe-area-inset-bottom)) !important; left: 12px; padding: 10px 14px; font-size: 13px; }
+      #gemegypt-advisor-chat { bottom: calc(126px + env(safe-area-inset-bottom)) !important; left: 12px; width: calc(100vw - 24px); }
+      #account-btn { left: auto !important; right: 12px; bottom: calc(66px + env(safe-area-inset-bottom)) !important; min-height: 44px; }
+      #toast { bottom: calc(126px + env(safe-area-inset-bottom)) !important; right: 12px; left: 12px; text-align: center; }
+      /* الفوتر: عمود واحد وأزرار تطبيق بعرض كامل متساوٍ */
+      footer .grid { grid-template-columns: 1fr !important; }
+      footer .border-t > a[download], footer .border-t > button[onclick*="showIosInstall"] { width: 100%; margin-inline: 0; }
+      /* بحث ومدخلات */
+      #search-input { min-height: 48px; }
+      #cart-drawer .overflow-y-auto { -webkit-overflow-scrolling: touch; }
+    }
+    @media (max-width: 380px) {
+      .gemegypt-promo-bar { font-size: 11px; padding-inline: 8px; }
+      section.relative.overflow-hidden h2 { font-size: 1.65rem !important; }
+      #products-grid, #bundles-grid { gap: 10px !important; }
+      header button.md\:hidden { display: none !important; } /* زر المستشار مكرر مع العائم على الشاشات الضيقة */
+      .gemegypt-hscroll > div { min-width: 190px !important; max-width: 190px !important; }
+    }
+    /* تابلت/لابتوب صغير: هيدر مدمج وأزرار متناسقة */
+    @media (min-width: 768px) {
+      header button, header nav a { min-height: 40px; display: inline-flex; align-items: center; }
+      header nav { gap: 14px !important; }
+    }
+    @media (min-width: 768px) and (max-width: 1100px) {
+      header img { max-width: 96px !important; }
+      header p { display: none; }
+      header .max-w-6xl { gap: 8px; padding-inline: 12px; }
+      header button { padding-inline: 10px !important; font-size: 12px !important; white-space: nowrap; }
+    }
+    /* وضع التطبيق (PWA standalone / TWA) */
+    @media (display-mode: standalone) {
+      header { padding-top: env(safe-area-inset-top); }
+      footer .border-t > a[download], footer .border-t > button[onclick*="showIosInstall"] { display: none !important; }
+    }
+  </style>
   <!-- Google Analytics -->
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-8ZCYV6J7E9"></script>
   <script>
