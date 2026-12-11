@@ -24,6 +24,11 @@
   <meta name="theme-color" content="#FAF8F5">
   <link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png">
   <link rel="apple-touch-icon" href="/icon-192.png">
+  <link rel="preconnect" href="https://cdn.tailwindcss.com" />
+  <link rel="preconnect" href="https://xdbjiejdfjxlbltfyfho.supabase.co" crossorigin />
+  <link rel="preconnect" href="https://cdn.shopify.com" crossorigin />
+  <link rel="dns-prefetch" href="https://connect.facebook.net" />
+  <link rel="dns-prefetch" href="https://www.googletagmanager.com" />
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -416,6 +421,70 @@
       footer .border-t > a[download], footer .border-t > button[onclick*="showIosInstall"] { display: none !important; }
     }
   </style>
+
+  <style id="gemegypt-design-v18">
+    /* ===== هوية جيم: كحلي GEM + ذهبي — تصميم خفيف فريد (2026-12-11) ===== */
+    :root{
+      --gem-navy:#102a47; --gem-navy-2:#1b3d62; --gem-gold:#c9a24b; --gem-gold-2:#e3c878;
+      --gem-ivory:#faf7f1; --gem-ink:#17202b; --gem-muted:#6f7680; --gem-line:rgba(16,42,71,.10);
+      --gem-radius:20px; --gem-shadow:0 10px 30px rgba(16,42,71,.08);
+      --gem-ease:cubic-bezier(.22,.8,.28,1);
+    }
+    body{background:linear-gradient(180deg,#fbf8f2 0,#faf7f1 320px,#f7f3ec 100%);color:var(--gem-ink)}
+    ::selection{background:var(--gem-gold);color:#fff}
+    /* شريط علوي + هيدر */
+    .gemegypt-promo-bar{background:linear-gradient(90deg,var(--gem-navy),var(--gem-navy-2) 55%,var(--gem-navy))!important;color:var(--gem-gold-2)!important;letter-spacing:.2px}
+    header{border-bottom:1px solid var(--gem-line)!important;box-shadow:0 6px 24px rgba(16,42,71,.05)}
+    header h1{font-family:Alexandria,Tajawal,sans-serif;color:var(--gem-navy)}
+    /* هيرو */
+    section.relative.overflow-hidden{background:
+      radial-gradient(560px 300px at 88% -60px,rgba(201,162,75,.28),transparent 65%),
+      radial-gradient(520px 320px at 4% 110%,rgba(27,61,98,.16),transparent 60%),
+      linear-gradient(135deg,#fdfaf4 0,#f6ecdc 52%,#eef2f7 100%)!important}
+    section.relative.overflow-hidden h2{font-family:Alexandria,Tajawal,sans-serif;color:var(--gem-navy);letter-spacing:-.3px}
+    section.relative.overflow-hidden h2 .text-brand-gold{background:linear-gradient(90deg,#a87f2e,var(--gem-gold),#e3c878);-webkit-background-clip:text;background-clip:text;color:transparent!important}
+    .gemegypt-hero-cta{background:linear-gradient(135deg,var(--gem-navy),var(--gem-navy-2))!important;box-shadow:0 12px 26px rgba(16,42,71,.28)!important;border-radius:14px!important}
+    .gemegypt-hero-cta:hover{filter:brightness(1.12)}
+    section.relative.overflow-hidden .grid-cols-2>div{border:1px solid var(--gem-line)!important;border-radius:18px!important;box-shadow:var(--gem-shadow)}
+    /* عناوين الأقسام */
+    #catalog h3,#bundles h3,.gemegypt-section-title{font-family:Alexandria,Tajawal,sans-serif;color:var(--gem-navy);position:relative;padding-bottom:10px}
+    #catalog h3::after,#bundles h3::after,.gemegypt-section-title::after{content:"";position:absolute;bottom:0;inset-inline-start:0;width:56px;height:3px;border-radius:99px;background:linear-gradient(90deg,var(--gem-gold),var(--gem-gold-2))}
+    /* بطاقات المنتجات */
+    #products-grid article,#bundles-grid article{border:1px solid var(--gem-line)!important;border-radius:var(--gem-radius)!important;box-shadow:0 4px 16px rgba(16,42,71,.05)!important;transition:transform .35s var(--gem-ease),box-shadow .35s var(--gem-ease)!important;content-visibility:auto;contain-intrinsic-size:auto 420px}
+    @media(hover:hover){#products-grid article:hover,#bundles-grid article:hover{transform:translateY(-6px)!important;box-shadow:0 20px 40px rgba(16,42,71,.14)!important}}
+    #products-grid article img,#bundles-grid article img{transition:transform .5s var(--gem-ease)}
+    @media(hover:hover){#products-grid article:hover img,#bundles-grid article:hover img{transform:scale(1.06)}}
+    #products-grid article button.bg-brand-ink,#bundles-grid article button.bg-brand-ink{background:linear-gradient(135deg,var(--gem-navy),var(--gem-navy-2))!important;border-radius:12px!important}
+    #products-grid article button.bg-brand-ink:hover,#bundles-grid article button.bg-brand-ink:hover{background:linear-gradient(135deg,#a87f2e,var(--gem-gold))!important}
+    .gemegypt-card-title{color:var(--gem-ink)}
+    /* شرائح التصنيفات والفلاتر */
+    #category-tabs button{border-radius:999px!important;border:1px solid var(--gem-line)}
+    #category-tabs button.bg-brand-ink{background:linear-gradient(135deg,var(--gem-navy),var(--gem-navy-2))!important;box-shadow:0 8px 18px rgba(16,42,71,.25)!important}
+    #gemegypt-filters input,#gemegypt-filters select,#gemegypt-filters label,#search-input{border-radius:14px!important;border-color:var(--gem-line)!important}
+    #search-input:focus{border-color:var(--gem-gold)!important;box-shadow:0 0 0 3px rgba(201,162,75,.22)}
+    /* المرقّم */
+    #gemegypt-pager{margin:28px auto 6px;text-align:center}
+    .gemegypt-pager-info{font-size:12.5px;font-weight:700;color:var(--gem-muted);margin-bottom:12px}
+    .gemegypt-pager-row{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;align-items:center}
+    .gemegypt-pager-btn{min-width:44px;min-height:44px;padding:0 12px;border-radius:14px;border:1px solid var(--gem-line);background:#fff;color:var(--gem-navy);font-weight:800;font-size:14px;cursor:pointer;transition:transform .2s var(--gem-ease),background .2s,color .2s,box-shadow .2s}
+    .gemegypt-pager-btn.is-wide{padding:0 18px}
+    .gemegypt-pager-btn:hover:not(:disabled):not(.is-current){border-color:var(--gem-gold);color:#a87f2e;transform:translateY(-2px)}
+    .gemegypt-pager-btn.is-current{background:linear-gradient(135deg,var(--gem-navy),var(--gem-navy-2));color:#fff;border-color:transparent;box-shadow:0 10px 22px rgba(16,42,71,.26)}
+    .gemegypt-pager-btn:disabled{opacity:.38;cursor:not-allowed}
+    .gemegypt-pager-dots{color:var(--gem-muted);font-weight:800;padding:0 2px}
+    /* هيكل التحميل */
+    .gemegypt-skeleton{background:#fff;border:1px solid var(--gem-line);border-radius:var(--gem-radius);padding:14px;min-height:300px}
+    .gemegypt-skeleton-img{aspect-ratio:1/1;border-radius:14px;margin-bottom:14px}
+    .gemegypt-skeleton-line{height:13px;border-radius:99px;margin:10px 0}
+    .gemegypt-skeleton .w70{width:70%}.gemegypt-skeleton .w45{width:45%}.gemegypt-skeleton .w55{width:55%}
+    .gemegypt-skeleton-img,.gemegypt-skeleton-line{background:linear-gradient(100deg,#efe9dd 40%,#f8f3e8 50%,#efe9dd 60%);background-size:200% 100%;animation:gemShimmer 1.3s infinite linear}
+    @keyframes gemShimmer{to{background-position:-200% 0}}
+    /* فوتر */
+    .gemegypt-footer{background:linear-gradient(180deg,var(--gem-navy-2),var(--gem-navy))!important}
+    @media (prefers-reduced-motion: reduce){
+      *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
+    }
+  </style>
   <!-- Google Analytics -->
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-8ZCYV6J7E9"></script>
   <script>
@@ -449,7 +518,7 @@
   <header class="sticky top-0 z-40 bg-brand-ivory/95 backdrop-blur border-b border-stone-200">
     <div class="max-w-6xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-x-3 gap-y-2">
       <a href="/" class="flex items-center gap-2.5 min-w-0 shrink">
-        <img src="/logo.png" alt="GEM GROUP" class="h-8 sm:h-10 w-auto max-w-[96px] sm:max-w-[130px] object-contain shrink-0" />
+        <img src="/logo.png" alt="GEM GROUP" fetchpriority="high" decoding="async" width="130" height="40" class="h-8 sm:h-10 w-auto max-w-[96px] sm:max-w-[130px] object-contain shrink-0" />
         <div class="min-w-0">
           <h1 class="text-lg font-extrabold leading-tight tracking-tight truncate">جيم ايجيبت</h1>
           <p class="text-[11px] text-brand-muted truncate">تجميل • عناية • عطور أصلية</p>
@@ -572,7 +641,8 @@
     <div id="category-tabs" class="flex gap-2 overflow-x-auto no-scrollbar pb-3 mb-6"></div>
 
     <!-- شبكة المنتجات -->
-    <div id="products-grid" class="grid grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4 sm:gap-5"></div>
+    <div id="products-grid" class="grid grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4 sm:gap-5" aria-live="polite"><div class="gemegypt-skeleton" aria-hidden="true"><div class="gemegypt-skeleton-img"></div><div class="gemegypt-skeleton-line w70"></div><div class="gemegypt-skeleton-line w45"></div><div class="gemegypt-skeleton-line w55"></div></div><div class="gemegypt-skeleton" aria-hidden="true"><div class="gemegypt-skeleton-img"></div><div class="gemegypt-skeleton-line w70"></div><div class="gemegypt-skeleton-line w45"></div><div class="gemegypt-skeleton-line w55"></div></div><div class="gemegypt-skeleton" aria-hidden="true"><div class="gemegypt-skeleton-img"></div><div class="gemegypt-skeleton-line w70"></div><div class="gemegypt-skeleton-line w45"></div><div class="gemegypt-skeleton-line w55"></div></div><div class="gemegypt-skeleton" aria-hidden="true"><div class="gemegypt-skeleton-img"></div><div class="gemegypt-skeleton-line w70"></div><div class="gemegypt-skeleton-line w45"></div><div class="gemegypt-skeleton-line w55"></div></div><div class="gemegypt-skeleton" aria-hidden="true"><div class="gemegypt-skeleton-img"></div><div class="gemegypt-skeleton-line w70"></div><div class="gemegypt-skeleton-line w45"></div><div class="gemegypt-skeleton-line w55"></div></div><div class="gemegypt-skeleton" aria-hidden="true"><div class="gemegypt-skeleton-img"></div><div class="gemegypt-skeleton-line w70"></div><div class="gemegypt-skeleton-line w45"></div><div class="gemegypt-skeleton-line w55"></div></div><div class="gemegypt-skeleton" aria-hidden="true"><div class="gemegypt-skeleton-img"></div><div class="gemegypt-skeleton-line w70"></div><div class="gemegypt-skeleton-line w45"></div><div class="gemegypt-skeleton-line w55"></div></div><div class="gemegypt-skeleton" aria-hidden="true"><div class="gemegypt-skeleton-img"></div><div class="gemegypt-skeleton-line w70"></div><div class="gemegypt-skeleton-line w45"></div><div class="gemegypt-skeleton-line w55"></div></div></div>
+    <nav id="gemegypt-pager" aria-label="صفحات المنتجات"></nav>
     <div id="empty-state" class="hidden text-center py-12 bg-white rounded-2xl border border-stone-200">
       <p class="text-brand-muted font-semibold mb-3">لم نجد منتجات مطابقة لبحثك حالياً.</p>
       <button onclick="resetFilters()" class="text-sm font-bold text-brand-gold underline">عرض جميع المنتجات</button>
@@ -647,11 +717,11 @@
       </div>
     </div>
     <div class="max-w-6xl mx-auto border-t border-stone-800 mt-8 pt-4 text-center">
-      <a href="/gemegypt.apk" download class="inline-flex items-center gap-2 bg-white/10 hover:bg-white/20 text-white font-bold text-xs px-4 py-2.5 rounded-xl transition mb-3"><img src="/icon-192.png" alt="جيم ايجيبت" class="w-5 h-5 rounded"> نزّل تطبيق جيم ايجيبت للأندرويد</a>
-      <button onclick="showIosInstall()" class="inline-flex items-center gap-2 bg-white/10 hover:bg-white/20 text-white font-bold text-xs px-4 py-2.5 rounded-xl transition mb-3"><img src="/icon-192.png" alt="جيم ايجيبت" class="w-5 h-5 rounded"> نزّل تطبيق جيم ايجيبت للآيفون</button>
+      <a href="/gemegypt.apk" download class="inline-flex items-center gap-2 bg-white/10 hover:bg-white/20 text-white font-bold text-xs px-4 py-2.5 rounded-xl transition mb-3"><img src="/icon-192.png" alt="جيم ايجيبت" loading="lazy" decoding="async" width="20" height="20" class="w-5 h-5 rounded"> نزّل تطبيق جيم ايجيبت للأندرويد</a>
+      <button onclick="showIosInstall()" class="inline-flex items-center gap-2 bg-white/10 hover:bg-white/20 text-white font-bold text-xs px-4 py-2.5 rounded-xl transition mb-3"><img src="/icon-192.png" alt="جيم ايجيبت" loading="lazy" decoding="async" width="20" height="20" class="w-5 h-5 rounded"> نزّل تطبيق جيم ايجيبت للآيفون</button>
       <div id="ios-install" class="hidden fixed inset-0 z-[90] bg-black/60 flex items-center justify-center p-4" onclick="if(event.target===this)this.classList.add('hidden')">
         <div class="bg-white rounded-3xl max-w-sm w-full p-6 text-center">
-          <img src="/logo.png" alt="جيم ايجيبت" class="h-14 mx-auto mb-3">
+          <img src="/logo.png" alt="جيم ايجيبت" loading="lazy" decoding="async" class="h-14 mx-auto mb-3">
           <h3 class="font-black text-lg mb-2">تطبيق جيم ايجيبت للآيفون</h3>
           <p class="text-sm text-stone-600 leading-7">افتح المتجر من متصفح <b>Safari</b>، ودوس زر المشاركة <b>⬆️</b>، وبعدين اختار <b>«إضافة إلى الشاشة الرئيسية»</b>. هتلاقي أيقونة جيم ايجيبت على شاشتك زي أي تطبيق.</p>
           <button onclick="document.getElementById('ios-install').classList.add('hidden')" class="mt-4 bg-brand-ink text-white font-bold px-6 py-2.5 rounded-xl">تمام</button>
@@ -1410,9 +1480,9 @@
     renderProducts();
     renderCart();
   </script>
-  <script src="config.js"></script>
-  <script src="supabase-loader.js"></script>
-<script src="/pwa-register.js"></script>
+  <script defer src="config.js"></script>
+  <script defer src="supabase-loader.js"></script>
+<script defer src="/pwa-register.js"></script>
 <button id="pwa-install-btn" onclick="gemegyptInstallApp()" style="display:none;position:fixed;bottom:16px;inset-inline-start:16px;z-index:9999;background:#4a112f;color:#f5c86b;border:1px solid #f5c86b;border-radius:999px;padding:12px 20px;font-size:16px;align-items:center;gap:8px;box-shadow:0 4px 16px rgba(0,0,0,.3);cursor:pointer">📲 ثبّت التطبيق</button>
   <a href="https://wa.me/201064199914" target="_blank" rel="noopener" aria-label="تواصل عبر واتساب" class="gemegypt-whatsapp-float">💬 واتساب</a>
 <script type="module">

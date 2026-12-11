@@ -78,7 +78,7 @@
   window.productCardHTML = function (p) {
     var saving = p.oldPrice > p.newPrice ? Math.round(((p.oldPrice - p.newPrice) / p.oldPrice) * 100) : 0;
     var visual = p.imageUrl
-      ? '<img src="' + p.imageUrl + '" alt="" loading="lazy" class="absolute inset-0 h-full w-full object-cover" onerror="this.style.display=\'none\'">'
+      ? '<img src="' + p.imageUrl + '" alt="' + p.name.replace(/"/g, "") + '" loading="lazy" decoding="async" width="400" height="400" class="absolute inset-0 h-full w-full object-cover" onerror="this.style.display=\'none\'">'
       : getProductIllustration(p.icon);
     var ratingLine = p.ratingCount > 0
       ? '<div class="mb-2">' + starsHTML(p.ratingAvg, 12) + ' <span class="text-[11px] text-stone-400 font-bold">(' + p.ratingCount + ')</span></div>'
@@ -313,9 +313,55 @@
     } catch (e) { /* sections never break the page */ }
   }
 
-  // ---------- Advanced filters ----------
+  // ---------- Advanced filters + pagination (24/page: light DOM) ----------
   window.GEMEGYPT_FILTERS = { min: 0, max: 0, sort: "default", offersOnly: false, favsOnly: false, brand: "" };
-  window.renderProducts = function () {
+  var PAGE_SIZE = 24;
+  var currentPage = 1;
+  var lastFilterSig = null;
+  window.gemegyptGoPage = function (page) {
+    currentPage = page;
+    window.renderProducts({ keepPage: true, scroll: true });
+  };
+  function renderPager(total, page, pages) {
+    var host = document.getElementById("gemegypt-pager");
+    if (!host) {
+      var grid0 = document.getElementById("products-grid");
+      if (!grid0 || !grid0.parentNode) return;
+      host = document.createElement("nav");
+      host.id = "gemegypt-pager";
+      host.setAttribute("aria-label", "صفحات المنتجات");
+      grid0.parentNode.insertBefore(host, grid0.nextSibling);
+    }
+    if (pages <= 1) { host.innerHTML = ""; return; }
+    var from = (page - 1) * PAGE_SIZE + 1;
+    var to = Math.min(total, page * PAGE_SIZE);
+    var nums = [];
+    var lo = Math.max(1, page - 2), hi = Math.min(pages, page + 2);
+    if (lo > 1) { nums.push(1); if (lo > 2) nums.push("…"); }
+    for (var i = lo; i <= hi; i++) nums.push(i);
+    if (hi < pages) { if (hi < pages - 1) nums.push("…"); nums.push(pages); }
+    var btn = function (label, target, opts) {
+      opts = opts || {};
+      return '<button type="button" ' + (opts.disabled ? "disabled " : "")
+        + (opts.current ? 'aria-current="page" ' : "")
+        + 'class="gemegypt-pager-btn' + (opts.current ? " is-current" : "") + (opts.wide ? " is-wide" : "") + '"'
+        + (opts.disabled ? "" : ' onclick="gemegyptGoPage(' + target + ')"') + ">" + label + "</button>";
+    };
+    host.innerHTML =
+      '<p class="gemegypt-pager-info">عرض ' + from.toLocaleString("ar-EG") + "–" + to.toLocaleString("ar-EG")
+      + " من " + total.toLocaleString("ar-EG") + " منتج • صفحة " + page.toLocaleString("ar-EG")
+      + " من " + pages.toLocaleString("ar-EG") + "</p>"
+      + '<div class="gemegypt-pager-row">'
+      + btn("‹ السابق", page - 1, { disabled: page <= 1, wide: true })
+      + nums.map(function (n) {
+          return n === "…" ? '<span class="gemegypt-pager-dots">…</span>'
+            : btn(n.toLocaleString("ar-EG"), n, { current: n === page });
+        }).join("")
+      + btn("التالي ›", page + 1, { disabled: page >= pages, wide: true })
+      + "</div>";
+  }
+  window.renderProducts = function (opts) {
+    opts = opts || {};
     var qEl = document.getElementById("search-input");
     var q = qEl ? qEl.value.trim().toLowerCase() : "";
     var f = window.GEMEGYPT_FILTERS;
@@ -341,8 +387,28 @@
     var countEl = document.getElementById("catalog-count");
     if (countEl) countEl.textContent = filtered.length.toLocaleString("ar-EG") + " منتج";
     if (!grid) return;
-    if (!filtered.length) { grid.innerHTML = ""; if (empty) empty.classList.remove("hidden"); }
-    else { if (empty) empty.classList.add("hidden"); grid.innerHTML = filtered.map(window.productCardHTML).join(""); }
+    // أي تغيير في البحث/التصنيف/الفلاتر يرجّعنا للصفحة الأولى
+    var sig = [q, (typeof activeCategory === "undefined" ? "" : activeCategory),
+      f.min, f.max, f.sort, f.offersOnly, f.favsOnly, f.brand, filtered.length].join("|");
+    if (!opts.keepPage && sig !== lastFilterSig) currentPage = 1;
+    lastFilterSig = sig;
+    var pages = Math.max(1, Math.ceil(filtered.length / PAGE_SIZE));
+    if (currentPage > pages) currentPage = pages;
+    if (currentPage < 1) currentPage = 1;
+    if (!filtered.length) {
+      grid.innerHTML = "";
+      if (empty) empty.classList.remove("hidden");
+      renderPager(0, 1, 1);
+    } else {
+      if (empty) empty.classList.add("hidden");
+      var start = (currentPage - 1) * PAGE_SIZE;
+      grid.innerHTML = filtered.slice(start, start + PAGE_SIZE).map(window.productCardHTML).join("");
+      renderPager(filtered.length, currentPage, pages);
+    }
+    if (opts.scroll) {
+      var cat = document.getElementById("catalog");
+      if (cat) cat.scrollIntoView({ behavior: "smooth", block: "start" });
+    }
   };
 
   function renderFilterBar() {
@@ -515,6 +581,16 @@
   // Keep the original sample product: the cart upsell references it by id
   var sampleProduct = PRODUCTS.find(function (p) { return p.id === "sample-10ml"; });
 
+  (function showSkeleton() {
+    try {
+      var grid = document.getElementById("products-grid");
+      if (grid && !grid.children.length) {
+        var sk = "";
+        for (var i = 0; i < 8; i++) sk += '<div class="gemegypt-skeleton" aria-hidden="true"><div class="gemegypt-skeleton-img"></div><div class="gemegypt-skeleton-line w70"></div><div class="gemegypt-skeleton-line w45"></div><div class="gemegypt-skeleton-line w55"></div></div>';
+        grid.innerHTML = sk;
+      }
+    } catch (e) {}
+  })();
   Promise.all([loadAll(0, []), loadImagesMap(), loadRatingAggregates()]).then(function (res) {
     var rows = res[0], imagesMap = res[1] || {}, ratings = res[2] || [];
     if (!rows.length) return;
@@ -1423,7 +1499,7 @@
       return;
     }
     box.innerHTML = items.map(function (p) {
-      var img = p.image ? '<img src="' + p.image + '" alt="" style="width:56px;height:56px;object-fit:cover;border-radius:12px;flex:none">' : '<div style="width:56px;height:56px;border-radius:12px;background:' + CREAM + ';flex:none"></div>';
+      var img = p.image ? '<img src="' + p.image + '" alt="" loading="lazy" decoding="async" style="width:56px;height:56px;object-fit:cover;border-radius:12px;flex:none">' : '<div style="width:56px;height:56px;border-radius:12px;background:' + CREAM + ';flex:none"></div>';
       return '<div style="display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid #f0e6da">'
         + img
         + '<div style="flex:1;min-width:0"><p style="font-size:13px;font-weight:700;color:' + INK + ';margin:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">' + p.name + '</p>'
@@ -1698,14 +1774,9 @@
   ];
   window.gemegyptFilterCategory = function (dbCat) {
     try {
-      var list = prods().filter(function (p) { return p.category === dbCat; });
-      var grid = document.getElementById("products-grid");
-      var empty = document.getElementById("empty-state");
-      var countEl = document.getElementById("catalog-count");
-      if (!grid) return;
-      if (countEl) countEl.textContent = list.length.toLocaleString("ar-EG") + " منتج";
-      if (!list.length) { grid.innerHTML = ""; if (empty) empty.classList.remove("hidden"); }
-      else { if (empty) empty.classList.add("hidden"); grid.innerHTML = list.map(window.productCardHTML).join(""); }
+      // عبر نفس مسار الفلاتر والترقيم (24/صفحة) بدل رسم الكل مرة واحدة
+      if (typeof setCategory === "function") { setCategory(dbCat); }
+      else if (typeof activeCategory !== "undefined") { activeCategory = dbCat; window.renderProducts(); }
       var cat = document.getElementById("catalog");
       if (cat) cat.scrollIntoView({ behavior: "smooth" });
     } catch (e) {}
@@ -1722,7 +1793,7 @@
         var withImg = inCat.find(function (p) { return p.imageUrl; });
         var img = withImg ? withImg.imageUrl : "";
         return '<div class="gemegypt-cat-card" onclick="gemegyptFilterCategory(\'' + esc(c.db) + '\')">'
-          + (img ? '<img src="' + esc(img) + '" alt="' + esc(c.label) + '" loading="lazy">' : '<div style="height:150px;background:linear-gradient(135deg,#F5EBE8,#EFE3D8)"></div>')
+          + (img ? '<img src="' + esc(img) + '" alt="' + esc(c.label) + '" loading="lazy" decoding="async">' : '<div style="height:150px;background:linear-gradient(135deg,#F5EBE8,#EFE3D8)"></div>')
           + '<div class="gemegypt-cat-label"><b>' + esc(c.label) + '</b><span>' + esc(c.sub) + ' • ' + inCat.length.toLocaleString("ar-EG") + ' منتج</span></div></div>';
       }).join("");
       var sec = document.createElement("section");
@@ -1756,7 +1827,7 @@
         if (!hits.length) { hide(); return; }
         box.innerHTML = hits.map(function (p) {
           return '<button type="button" data-sku="' + esc(p.id) + '">'
-            + (p.imageUrl ? '<img src="' + esc(p.imageUrl) + '" alt="" loading="lazy">' : '')
+            + (p.imageUrl ? '<img src="' + esc(p.imageUrl) + '" alt="" loading="lazy" decoding="async">' : '')
             + '<span style="flex:1"><span style="display:block;font-size:12.5px;font-weight:700;line-height:1.5">' + esc(p.name) + '</span>'
             + '<span style="font-size:12px;font-weight:800;color:#B76E79">' + egp(p.newPrice) + '</span></span></button>';
         }).join("");
@@ -1832,7 +1903,7 @@
         list.forEach(function (p) {
           var d = document.createElement("div");
           d.className = "gemegypt-adv-prod";
-          d.innerHTML = (p.imageUrl ? '<img src="' + esc(p.imageUrl) + '" alt="" loading="lazy">' : '')
+          d.innerHTML = (p.imageUrl ? '<img src="' + esc(p.imageUrl) + '" alt="" loading="lazy" decoding="async">' : '')
             + '<div style="flex:1"><div class="nm">' + esc(p.name) + '</div><div class="pr">' + egp(p.newPrice) + '</div></div>'
             + '<button type="button">أضف للسلة</button>';
           d.querySelector("button").addEventListener("click", function () {
