@@ -164,7 +164,7 @@
       var form = document.createElement("div");
       form.style.cssText = "margin-top:10px;background:#faf7f2;border:1px solid #f0e6da;border-radius:12px;padding:10px;";
       var fTitle = document.createElement("p");
-      fTitle.style.cssText = "font-weight:800;font-size:12px;margin-bottom:6px;color:#4a112f;";
+      fTitle.style.cssText = "font-weight:800;font-size:12px;margin-bottom:6px;color:#0A2A5E;";
       fTitle.textContent = "قيّم المنتج";
       form.appendChild(fTitle);
       var nameIn = document.createElement("input");
@@ -198,7 +198,7 @@
       var submit = document.createElement("button");
       submit.type = "button";
       submit.textContent = "إرسال التقييم";
-      submit.style.cssText = "background:#4a112f;color:#fff;font-weight:800;font-size:12px;padding:8px 16px;border-radius:10px;border:none;cursor:pointer;";
+      submit.style.cssText = "background:#0A2A5E;color:#fff;font-weight:800;font-size:12px;padding:8px 16px;border-radius:10px;border:none;cursor:pointer;";
       var msg = document.createElement("p");
       msg.style.cssText = "font-size:11px;margin-top:6px;font-weight:700;";
       submit.onclick = function () {
@@ -288,7 +288,7 @@
       return '<div style="min-width:240px;max-width:240px;flex:none;">' + window.productCardHTML(p) + '</div>';
     }).join("");
     return '<section class="max-w-6xl mx-auto px-4 pt-8">'
-      + '<h3 class="gemegypt-section-title text-2xl font-extrabold mb-4" style="color:#4a112f;">' + title + '</h3>'
+      + '<h3 class="gemegypt-section-title text-2xl font-extrabold mb-4" style="color:#0A2A5E;">' + title + '</h3>'
       + '<div class="gemegypt-hscroll flex gap-4 overflow-x-auto no-scrollbar pb-2">' + cards + '</div></section>';
   }
 
@@ -693,7 +693,7 @@
     overlay.id = "account-modal";
     var box = el("div", "bg-white rounded-2xl max-w-md w-full p-5 max-h-[90vh] overflow-y-auto");
     var head = el("div", "flex items-center justify-between mb-4");
-    head.appendChild(el("h3", "font-black text-lg text-[#4a112f]", "👤 حسابي"));
+    head.appendChild(el("h3", "font-black text-lg text-[#0A2A5E]", "👤 حسابي"));
     var closeBtn = el("button", "text-2xl leading-none px-2", "×");
     closeBtn.onclick = function () { overlay.remove(); };
     head.appendChild(closeBtn);
@@ -708,7 +708,7 @@
     if (!sess) {
       var mode = "login";
       var tabs = el("div", "flex gap-2 mb-4");
-      var loginTab = el("button", "flex-1 py-2 rounded-xl font-bold bg-[#4a112f] text-white", "تسجيل الدخول");
+      var loginTab = el("button", "flex-1 py-2 rounded-xl font-bold bg-[#0A2A5E] text-white", "تسجيل الدخول");
       var signupTab = el("button", "flex-1 py-2 rounded-xl font-bold bg-stone-100", "حساب جديد");
       tabs.appendChild(loginTab); tabs.appendChild(signupTab);
       body.appendChild(tabs);
@@ -728,8 +728,8 @@
         var isSignup = m === "signup";
         nameIn.style.display = isSignup ? "" : "none";
         phoneIn.style.display = isSignup ? "" : "none";
-        loginTab.className = "flex-1 py-2 rounded-xl font-bold " + (isSignup ? "bg-stone-100" : "bg-[#4a112f] text-white");
-        signupTab.className = "flex-1 py-2 rounded-xl font-bold " + (isSignup ? "bg-[#4a112f] text-white" : "bg-stone-100");
+        loginTab.className = "flex-1 py-2 rounded-xl font-bold " + (isSignup ? "bg-stone-100" : "bg-[#0A2A5E] text-white");
+        signupTab.className = "flex-1 py-2 rounded-xl font-bold " + (isSignup ? "bg-[#0A2A5E] text-white" : "bg-stone-100");
         submit.textContent = isSignup ? "إنشاء الحساب" : "دخول";
         msg.textContent = "";
       }
@@ -766,7 +766,7 @@
       body.appendChild(el("p", "font-bold mb-4", sess.user && sess.user.email ? sess.user.email : ""));
       var pointsBox = el("div", "bg-[#faf6ef] border border-[#B8894A]/40 rounded-xl p-3 mb-4 text-center");
       pointsBox.appendChild(el("p", "text-sm text-stone-500", "نقاط الولاء"));
-      var pointsVal = el("p", "text-2xl font-black text-[#4a112f]", "…");
+      var pointsVal = el("p", "text-2xl font-black text-[#0A2A5E]", "…");
       pointsBox.appendChild(pointsVal);
       body.appendChild(pointsBox);
       body.appendChild(el("h4", "font-black mb-2", "طلباتي"));
@@ -805,7 +805,7 @@
 
   function injectAccountButton() {
     if (document.getElementById("account-btn")) return;
-    var btn = el("button", "fixed bottom-24 left-4 z-[80] bg-[#4a112f] text-white font-bold px-4 py-2.5 rounded-full shadow-lg", "👤 حسابي");
+    var btn = el("button", "fixed bottom-24 left-4 z-[80] bg-[#0A2A5E] text-white font-bold px-4 py-2.5 rounded-full shadow-lg", "👤 حسابي");
     btn.id = "account-btn";
     btn.onclick = openAccountModal;
     document.body.appendChild(btn);
@@ -920,7 +920,7 @@
         return '<div style="min-width:240px;max-width:240px;flex:none;">' + window.productCardHTML(p) + '</div>';
       }).join("");
       var html = '<section class="max-w-6xl mx-auto px-4 pt-8">'
-        + '<h3 class="gemegypt-section-title text-2xl font-extrabold mb-4" style="color:#4a112f;">👀 شاهدتها مؤخراً</h3>'
+        + '<h3 class="gemegypt-section-title text-2xl font-extrabold mb-4" style="color:#0A2A5E;">👀 شاهدتها مؤخراً</h3>'
         + '<div class="gemegypt-hscroll flex gap-4 overflow-x-auto no-scrollbar pb-2">' + cards + '</div></section>';
       if (wrap) { wrap.innerHTML = html; return; }
       var catalog = document.getElementById("catalog");
@@ -1019,7 +1019,7 @@
       var form = document.createElement("div");
       form.style.cssText = "margin-top:10px;background:#faf7f2;border:1px solid #f0e6da;border-radius:12px;padding:10px;";
       var fTitle = document.createElement("p");
-      fTitle.style.cssText = "font-weight:800;font-size:12px;margin-bottom:6px;color:#4a112f;";
+      fTitle.style.cssText = "font-weight:800;font-size:12px;margin-bottom:6px;color:#0A2A5E;";
       fTitle.textContent = "عندك سؤال عن المنتج؟";
       form.appendChild(fTitle);
       var nameIn = document.createElement("input");
@@ -1034,7 +1034,7 @@
       var submit = document.createElement("button");
       submit.type = "button";
       submit.textContent = "إرسال السؤال";
-      submit.style.cssText = "background:#4a112f;color:#fff;font-weight:800;font-size:12px;padding:8px 16px;border-radius:10px;border:none;cursor:pointer;";
+      submit.style.cssText = "background:#0A2A5E;color:#fff;font-weight:800;font-size:12px;padding:8px 16px;border-radius:10px;border:none;cursor:pointer;";
       var msg = document.createElement("p");
       msg.style.cssText = "font-size:11px;margin-top:6px;font-weight:700;";
       submit.onclick = function () {
@@ -1066,7 +1066,7 @@
       var btn = document.createElement("button");
       btn.type = "button";
       btn.textContent = "🔗 شارك المنتج";
-      btn.style.cssText = "margin-top:12px;background:#fff;border:1px solid #e7e5e4;color:#4a112f;font-weight:800;font-size:12px;padding:8px 16px;border-radius:10px;cursor:pointer;";
+      btn.style.cssText = "margin-top:12px;background:#fff;border:1px solid #e7e5e4;color:#0A2A5E;font-weight:800;font-size:12px;padding:8px 16px;border-radius:10px;cursor:pointer;";
       btn.onclick = function () {
         var url = location.origin + "/?product=" + encodeURIComponent(p.id);
         if (navigator.share) { navigator.share({ title: p.name, url: url }).catch(function () {}); }
@@ -1101,13 +1101,13 @@
       if (document.getElementById("gemegypt-cart-reminder")) return;
       var bar = document.createElement("div");
       bar.id = "gemegypt-cart-reminder";
-      bar.style.cssText = "position:fixed;top:0;left:0;right:0;z-index:95;background:#4a112f;color:#fff;display:flex;align-items:center;justify-content:center;gap:12px;padding:10px 14px;font-size:13px;font-weight:800;flex-wrap:wrap;";
+      bar.style.cssText = "position:fixed;top:0;left:0;right:0;z-index:95;background:#0A2A5E;color:#fff;display:flex;align-items:center;justify-content:center;gap:12px;padding:10px 14px;font-size:13px;font-weight:800;flex-wrap:wrap;";
       var txt = document.createElement("span");
       txt.textContent = "🛍️ سلتك فيها منتجات مستنياك — أكمل طلبك قبل ما تخلص!";
       var go = document.createElement("button");
       go.type = "button";
       go.textContent = "أكمل الطلب";
-      go.style.cssText = "background:#f5c86b;color:#4a112f;border:none;font-weight:900;font-size:12px;padding:7px 14px;border-radius:999px;cursor:pointer;";
+      go.style.cssText = "background:#f5c86b;color:#0A2A5E;border:none;font-weight:900;font-size:12px;padding:7px 14px;border-radius:999px;cursor:pointer;";
       go.onclick = function () { bar.remove(); try { toggleCart(true); } catch (e) {} };
       var x = document.createElement("button");
       x.type = "button";
@@ -1188,7 +1188,7 @@
       var style = document.createElement("style");
       style.textContent =
         "@keyframes gemegypt-marquee-scroll{from{transform:translateX(0)}to{transform:translateX(50%)}}" +
-        "#gemegypt-marquee{overflow:hidden;background:#4a112f;color:#f5c86b;font-size:12px;font-weight:800;padding:7px 0;white-space:nowrap;}" +
+        "#gemegypt-marquee{overflow:hidden;background:#0A2A5E;color:#f5c86b;font-size:12px;font-weight:800;padding:7px 0;white-space:nowrap;}" +
         "#gemegypt-marquee .km-track{display:inline-block;animation:gemegypt-marquee-scroll 28s linear infinite;}" +
         "#gemegypt-marquee .km-item{margin:0 18px;}" +
         "@media (prefers-reduced-motion: reduce){#gemegypt-marquee .km-track{animation:none}}";
@@ -1216,7 +1216,7 @@
       if (isNaN(end) || end < Date.now()) return;
       var bar = document.createElement("div");
       bar.id = "gemegypt-countdown";
-      bar.style.cssText = "background:linear-gradient(90deg,#4a112f,#7a1e4d);color:#fff;text-align:center;font-weight:800;font-size:13px;padding:8px 10px;";
+      bar.style.cssText = "background:linear-gradient(90deg,#0A2A5E,#7a1e4d);color:#fff;text-align:center;font-weight:800;font-size:13px;padding:8px 10px;";
       var marquee = document.getElementById("gemegypt-marquee");
       if (marquee && marquee.nextSibling) document.body.insertBefore(bar, marquee.nextSibling);
       else document.body.insertBefore(bar, document.body.firstChild);
@@ -1279,10 +1279,10 @@
       overlay.innerHTML =
         '<div style="background:#fff;border-radius:18px;max-width:380px;width:100%;padding:24px;text-align:center;box-shadow:0 20px 50px rgba(0,0,0,.3);">'
         + '<div style="font-size:34px;margin-bottom:6px;">💌</div>'
-        + '<h3 style="font-weight:900;color:#4a112f;font-size:18px;margin-bottom:6px;">اشترك في نشرة جيم ايجيبت</h3>'
+        + '<h3 style="font-weight:900;color:#0A2A5E;font-size:18px;margin-bottom:6px;">اشترك في نشرة جيم ايجيبت</h3>'
         + '<p style="color:#57534e;font-size:13px;margin-bottom:14px;">خد خصم 15% على أول طلب + أحدث العروض والمنتجات قبل أي حد.</p>'
         + '<input id="gemegypt-news-email" type="email" placeholder="بريدك الإلكتروني" style="width:100%;border:1px solid #d6d3d1;border-radius:12px;padding:11px 12px;font-size:14px;margin-bottom:10px;box-sizing:border-box;">'
-        + '<button id="gemegypt-news-submit" style="width:100%;background:#4a112f;color:#f5c86b;border:none;border-radius:12px;padding:12px;font-weight:900;font-size:15px;cursor:pointer;">اشترك وخد الخصم</button>'
+        + '<button id="gemegypt-news-submit" style="width:100%;background:#0A2A5E;color:#f5c86b;border:none;border-radius:12px;padding:12px;font-weight:900;font-size:15px;cursor:pointer;">اشترك وخد الخصم</button>'
         + '<button id="gemegypt-news-close" style="background:none;border:none;color:#a8a29e;font-size:12px;margin-top:10px;cursor:pointer;">لأ شكراً</button>'
         + '<p id="gemegypt-news-msg" style="font-size:12px;margin-top:8px;min-height:16px;"></p>'
         + "</div>";
@@ -1326,7 +1326,7 @@
 // 1) Brands strip "تسوق حسب الماركة"  2) Categories mega menu  3) Toast on add-to-cart
 (function () {
   "use strict";
-  var GOLD = "#d4af37", GOLD_D = "#aa820a", ROSE = "#9e4770", CREAM = "#faf8f5", INK = "#1c1917", PLUM = "#3d2333";
+  var GOLD = "#d4af37", GOLD_D = "#aa820a", ROSE = "#A87F2E", CREAM = "#faf8f5", INK = "#1c1917", PLUM = "#0A2A5E";
   var BRANDS = ["Golden", "Energy", "Morfose", "Ardell", "Redrings", "Oriense", "Deomania", "Souvenir", "Carroten", "KISS", "Slazenger", "Modish", "Lilien", "ZeroFrizz", "Schick", "Fashkool", "Gabrini", "Momento", "Revlon", "Cabana", "Calypso"];
 
   function scrollToCatalog() {
@@ -1350,7 +1350,7 @@
         '<style>'
         + '.gemegypt-brand-chip{border:1px solid rgba(212,175,55,.55);background:#fff;color:' + PLUM + ';border-radius:999px;padding:8px 16px;font-size:13px;font-weight:700;cursor:pointer;transition:all .2s;white-space:nowrap}'
         + '.gemegypt-brand-chip:hover{border-color:' + GOLD + ';transform:translateY(-2px);box-shadow:0 6px 16px rgba(212,175,55,.25)}'
-        + '.gemegypt-brand-chip.active{background:linear-gradient(135deg,#9e4770,#c86d94);color:#fff;border-color:#9e4770}'
+        + '.gemegypt-brand-chip.active{background:linear-gradient(135deg,#A87F2E,#C9A24B);color:#fff;border-color:#A87F2E}'
         + '</style>'
         + '<h3 class="gemegypt-section-title font-extrabold mb-4">تسوق حسب الماركة</h3>'
         + '<div class="flex gap-2 overflow-x-auto no-scrollbar pb-2">' + chips + '</div>';
@@ -1381,7 +1381,7 @@
       var wrap = document.createElement("div");
       wrap.style.cssText = "position:relative";
       wrap.innerHTML =
-        '<button id="gemegypt-mega-btn" style="background:linear-gradient(135deg,#9e4770,#c86d94);color:#fff;font-weight:800;font-size:13px;padding:8px 14px;border-radius:999px;border:none;cursor:pointer">الأقسام ▾</button>'
+        '<button id="gemegypt-mega-btn" style="background:linear-gradient(135deg,#A87F2E,#C9A24B);color:#fff;font-weight:800;font-size:13px;padding:8px 14px;border-radius:999px;border:none;cursor:pointer">الأقسام ▾</button>'
         + '<div id="gemegypt-mega-panel" style="display:none;position:absolute;top:calc(100% + 10px);inset-inline-start:0;background:#fff;border:1px solid rgba(212,175,55,.5);border-radius:18px;box-shadow:0 20px 45px rgba(61,35,51,.22);padding:14px;z-index:60;min-width:230px">'
         + '<div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">'
         + ["الكل", "باقات التوفير", "عطور", "عناية بالبشرة", "مكياج"].map(function (c) {
@@ -1446,7 +1446,7 @@
 // ===== GemEgypt v14 additions (2026-11-29): shipment tracking modal, favorites modal, offers toggle =====
 (function () {
   "use strict";
-  var GOLD = "#d4af37", GOLD_D = "#aa820a", ROSE = "#9e4770", ROSE_L = "#c86d94", CREAM = "#faf8f5", INK = "#1c1917", PLUM = "#3d2333";
+  var GOLD = "#d4af37", GOLD_D = "#aa820a", ROSE = "#A87F2E", ROSE_L = "#C9A24B", CREAM = "#faf8f5", INK = "#1c1917", PLUM = "#0A2A5E";
   var FAV_KEY = "gemegypt_favs_v1";
 
   function favIds() { try { return JSON.parse(localStorage.getItem(FAV_KEY) || "[]"); } catch (e) { return []; } }
@@ -1547,11 +1547,11 @@
       var trackOv = setupTracking();
       var favsOv = setupFavorites();
 
-      var trackBtn = headerBtn("🚚 تتبع شحنتك", "linear-gradient(135deg,#3d2333,#2a1b24)");
+      var trackBtn = headerBtn("🚚 تتبع شحنتك", "linear-gradient(135deg,#0A2A5E,#2a1b24)");
       trackBtn.id = "gemegypt-track-btn";
       trackBtn.addEventListener("click", function () { openModal(trackOv); });
 
-      var favBtn = headerBtn('♥ المفضلة <span id="gemegypt-fav-count" style="background:#fff;color:' + ROSE + ';border-radius:999px;padding:0 7px;font-size:12px">0</span>', "linear-gradient(135deg,#9e4770,#c86d94)");
+      var favBtn = headerBtn('♥ المفضلة <span id="gemegypt-fav-count" style="background:#fff;color:' + ROSE + ';border-radius:999px;padding:0 7px;font-size:12px">0</span>', "linear-gradient(135deg,#A87F2E,#C9A24B)");
       favBtn.id = "gemegypt-fav-btn";
       favBtn.addEventListener("click", function () { renderFavs(favsOv); openModal(favsOv); });
 
@@ -1586,7 +1586,7 @@
 // ===== GemEgypt v15 additions (2026-11-29): EN/AR UI language toggle + beauty tips section =====
 (function () {
   "use strict";
-  var GOLD = "#d4af37", ROSE = "#9e4770", CREAM = "#faf8f5", INK = "#1c1917", PLUM = "#3d2333";
+  var GOLD = "#d4af37", ROSE = "#A87F2E", CREAM = "#faf8f5", INK = "#1c1917", PLUM = "#0A2A5E";
   var LANG_KEY = "gemegypt_lang_v1";
 
   var DICT = {
@@ -1705,7 +1705,7 @@
       sec.innerHTML = '<h3 class="gemegypt-section-title font-extrabold mb-5">✨ نصايح الجمال من جيم ايجيبت</h3>'
         + '<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px">'
         + tips.map(function (t) {
-            return '<article style="background:linear-gradient(180deg,#ffffff,#fdf6f8);border:1px solid rgba(212,175,55,.4);border-top:4px solid ' + GOLD + ';border-radius:20px;padding:20px;box-shadow:0 8px 22px rgba(158,71,112,.08)">'
+            return '<article style="background:linear-gradient(180deg,#ffffff,#EEF2F8);border:1px solid rgba(212,175,55,.4);border-top:4px solid ' + GOLD + ';border-radius:20px;padding:20px;box-shadow:0 8px 22px rgba(158,71,112,.08)">'
               + '<div style="font-size:30px;margin-bottom:8px">' + t.icon + '</div>'
               + '<h4 style="font-size:16px;font-weight:800;color:' + PLUM + ';margin:0 0 8px">' + t.title + '</h4>'
               + '<p style="font-size:13.5px;line-height:1.9;color:#57534e;margin:0">' + t.body + '</p></article>';
